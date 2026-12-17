@@ -1,0 +1,8 @@
+{
+  "commands": [
+    {"command": "solid.chamfer", "params": {"edges": [[64, 76, 8], [-64, 76, 8], [64, -76, 8], [-64, -76, 8]], "distance": "finish_chamfer", "body": "coldplate_base", "name": "LugTopChamfers"}},
+    {"command": "solid.chamfer", "params": {"edges": [[-26, 26, 19.5], [34, 26, 19.5]], "distance": "finish_chamfer", "body": "coldplate_lid", "name": "PadTopChamfers"}},
+    {"command": "solid.chamfer", "params": {"edges": [[0, 60, 18]], "distance": "finish_chamfer", "body": "coldplate_lid", "name": "LidTopChamfer"}},
+    {"command": "solid.chamfer", "params": {"edges": [[0, 60, 0]], "distance": "finish_chamfer", "body": "coldplate_base", "name": "BaseBottomChamfer"}}
+  ]
+}

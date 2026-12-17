@@ -1,0 +1,28 @@
+{
+  "commands": [
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "base_height", "name": "CavityProfile"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": ["-cavity_half_len", "-cavity_half_wid"], "p1": ["cavity_half_len", "cavity_half_wid"], "radius": "cavity_corner_r"}},
+    {"command": "sketch.solve", "params": {}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": "base_height - base_floor_t", "direction": "negative", "operation": "cut", "targets": ["coldplate_base"], "name": "CavityPocket"}},
+
+    {"command": "solid.cylinder", "params": {"diameter": "port_bore_d", "height": "port_boss_len + (plate_len - cavity_len) / 2 + 2 mm", "base": ["-(plate_len / 2 + port_boss_len + 1 mm)", "-port_y", "port_z"], "axis": [1, 0, 0], "operation": "cut", "targets": ["coldplate_base"], "name": "InletPortBore"}},
+    {"command": "solid.cylinder", "params": {"diameter": "port_bore_d", "height": "port_boss_len + (plate_len - cavity_len) / 2 + 2 mm", "base": ["cavity_half_len - 1 mm", "port_y", "port_z"], "axis": [1, 0, 0], "operation": "cut", "targets": ["coldplate_base"], "name": "OutletPortBore"}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "base_height", "name": "ORingGlandProfile"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": ["-(oring_cx + oring_w / 2)", "-(oring_cy + oring_w / 2)"], "p1": ["oring_cx + oring_w / 2", "oring_cy + oring_w / 2"], "radius": "oring_r + oring_w / 2"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": ["-(oring_cx - oring_w / 2)", "-(oring_cy - oring_w / 2)"], "p1": ["oring_cx - oring_w / 2", "oring_cy - oring_w / 2"], "radius": "oring_r - oring_w / 2"}},
+    {"command": "sketch.solve", "params": {}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": "oring_d", "direction": "negative", "operation": "cut", "targets": ["coldplate_base"], "name": "ORingGland"}},
+    {"command": "solid.fillet", "params": {"edges": [[0, 46.7, 12.65], [0, 44.3, 12.65]], "radius": "groove_root_r", "body": "coldplate_base", "name": "ORingGlandRootFillets"}},
+
+    {"command": "solid.hole", "params": {"position": ["-bolt_x", "bolt_y", "base_height"], "diameter": "lid_bolt_d_tap", "depth": "lid_bolt_depth", "targets": ["coldplate_base"], "name": "BaseBoltHole"}},
+    {"command": "solid.pattern.rectangular", "params": {"features": ["BaseBoltHole"], "dir1": [1, 0, 0], "count1": 5, "spacing1": "bolt_spacing_x", "dir2": [0, -1, 0], "count2": 2, "spacing2": "bolt_spacing_y", "name": "BaseBoltHolesMain"}},
+    {"command": "solid.hole", "params": {"position": ["-bolt_x", 0, "base_height"], "diameter": "lid_bolt_d_tap", "depth": "lid_bolt_depth", "targets": ["coldplate_base"], "name": "BaseBoltHoleMid"}},
+    {"command": "solid.pattern.rectangular", "params": {"features": ["BaseBoltHoleMid"], "dir1": [1, 0, 0], "count1": 2, "spacing1": "2 * bolt_x", "name": "BaseBoltHolesMid"}},
+
+    {"command": "solid.cylinder", "params": {"diameter": "lug_bolt_d", "height": "lug_t + 2 mm", "base": ["lug_x", "lug_y", "-1 mm"], "operation": "cut", "targets": ["coldplate_base"], "name": "LugBoltHole"}},
+    {"command": "solid.pattern.rectangular", "params": {"features": ["LugBoltHole"], "dir1": [-1, 0, 0], "count1": 2, "spacing1": "2 * lug_x", "dir2": [0, -1, 0], "count2": 2, "spacing2": "2 * lug_y", "name": "LugBoltHoles"}}
+  ]
+}

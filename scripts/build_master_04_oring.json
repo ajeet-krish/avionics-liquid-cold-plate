@@ -1,0 +1,12 @@
+{
+  "commands": [
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "base_height - oring_d", "name": "ORingProfile"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": ["-(oring_cx + oring_cs_w / 2)", "-(oring_cy + oring_cs_w / 2)"], "p1": ["oring_cx + oring_cs_w / 2", "oring_cy + oring_cs_w / 2"], "radius": "oring_r + oring_cs_w / 2"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": ["-(oring_cx - oring_cs_w / 2)", "-(oring_cy - oring_cs_w / 2)"], "p1": ["oring_cx - oring_cs_w / 2", "oring_cy - oring_cs_w / 2"], "radius": "oring_r - oring_cs_w / 2"}},
+    {"command": "sketch.solve", "params": {}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": "oring_cs_h", "operation": "new", "body_name": "oring_seal", "name": "ORingBody"}},
+    {"command": "solid.fillet", "params": {"edges": [[0, 46.4, 14], [0, 44.6, 14], [0, 46.4, 12.65], [0, 44.6, 12.65]], "radius": "oring_cs_h / 2", "body": "oring_seal", "name": "ORingSectionRounds"}},
+    {"command": "appearance.assign", "params": {"bodies": ["oring_seal"], "color": "#25282C", "name": "EPDM Viton Seal", "pbr": {"metallic": 0.0, "roughness": 0.78, "dielectric_ior": 1.5}}}
+  ]
+}
