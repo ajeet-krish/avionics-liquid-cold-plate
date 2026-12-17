@@ -1,0 +1,1398 @@
+{
+  "commands": [
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-40 mm",
+          "-30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin01"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-40 mm",
+          "-20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin02"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-40 mm",
+          "-10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin03"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-40 mm",
+          "0 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin04"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-40 mm",
+          "10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin05"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-40 mm",
+          "20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin06"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-40 mm",
+          "30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin07"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-24 mm",
+          "-30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin08"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-24 mm",
+          "-20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin09"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-24 mm",
+          "-10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin10"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-24 mm",
+          "0 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin11"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-24 mm",
+          "10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin12"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-24 mm",
+          "20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin13"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-24 mm",
+          "30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin14"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-8 mm",
+          "-30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin15"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-8 mm",
+          "-20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin16"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-8 mm",
+          "-10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin17"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-8 mm",
+          "0 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin18"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-8 mm",
+          "10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin19"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-8 mm",
+          "20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin20"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-8 mm",
+          "30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin21"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "8 mm",
+          "-30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin22"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "8 mm",
+          "-20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin23"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "8 mm",
+          "-10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin24"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "8 mm",
+          "0 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin25"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "8 mm",
+          "10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin26"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "8 mm",
+          "20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin27"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "8 mm",
+          "30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin28"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "24 mm",
+          "-30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin29"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "24 mm",
+          "-20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin30"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "24 mm",
+          "-10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin31"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "24 mm",
+          "0 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin32"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "24 mm",
+          "10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin33"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "24 mm",
+          "20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin34"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "24 mm",
+          "30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin35"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "40 mm",
+          "-30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin36"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "40 mm",
+          "-20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin37"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "40 mm",
+          "-10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin38"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "40 mm",
+          "0 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin39"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "40 mm",
+          "10 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin40"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "40 mm",
+          "20 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin41"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "40 mm",
+          "30 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin42"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-32 mm",
+          "-35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin43"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-32 mm",
+          "-25 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin44"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-32 mm",
+          "-15 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin45"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-32 mm",
+          "-5 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin46"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-32 mm",
+          "5 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin47"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-32 mm",
+          "15 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin48"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-32 mm",
+          "25 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin49"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-32 mm",
+          "35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin50"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-16 mm",
+          "-35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin51"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-16 mm",
+          "-25 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin52"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-16 mm",
+          "-15 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin53"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-16 mm",
+          "-5 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin54"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-16 mm",
+          "5 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin55"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-16 mm",
+          "15 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin56"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-16 mm",
+          "25 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin57"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-16 mm",
+          "35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin58"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "0 mm",
+          "-35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin59"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "0 mm",
+          "-25 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin60"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "0 mm",
+          "-15 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin61"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "0 mm",
+          "-5 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin62"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "0 mm",
+          "5 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin63"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "0 mm",
+          "15 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin64"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "0 mm",
+          "25 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin65"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "0 mm",
+          "35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin66"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "16 mm",
+          "-35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin67"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "16 mm",
+          "-25 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin68"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "16 mm",
+          "-15 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin69"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "16 mm",
+          "-5 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin70"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "16 mm",
+          "5 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin71"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "16 mm",
+          "15 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin72"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "16 mm",
+          "25 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin73"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "16 mm",
+          "35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin74"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "32 mm",
+          "-35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin75"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "32 mm",
+          "-25 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin76"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "32 mm",
+          "-15 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin77"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "32 mm",
+          "-5 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin78"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "32 mm",
+          "5 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin79"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "32 mm",
+          "15 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin80"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "32 mm",
+          "25 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin81"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pin_d",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "32 mm",
+          "35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Pin82"
+      }
+    }
+  ]
+}

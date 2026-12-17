@@ -1,0 +1,13 @@
+{
+  "commands": [
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "base_floor_t", "name": "FluidCavityProfile"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": ["-cavity_half_len", "-cavity_half_wid"], "p1": ["cavity_half_len", "cavity_half_wid"], "radius": "cavity_corner_r"}},
+    {"command": "sketch.solve", "params": {}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": "base_height - base_floor_t", "operation": "new", "body_name": "fluid_domain", "name": "FluidCavityBlock"}},
+    {"command": "solid.cylinder", "params": {"diameter": "port_bore_d", "height": "port_boss_len + (plate_len - cavity_len) / 2 + 1 mm", "base": ["-(plate_len / 2 + port_boss_len)", "-port_y", "port_z"], "axis": [1, 0, 0], "operation": "join", "targets": ["fluid_domain"], "name": "FluidInletStalk"}},
+    {"command": "solid.cylinder", "params": {"diameter": "port_bore_d", "height": "port_boss_len + (plate_len - cavity_len) / 2 + 1 mm", "base": ["cavity_half_len - 1 mm", "port_y", "port_z"], "axis": [1, 0, 0], "operation": "join", "targets": ["fluid_domain"], "name": "FluidOutletStalk"}},
+    {"command": "solid.combine", "params": {"target": "fluid_domain", "tools": ["coldplate_base"], "operation": "cut", "keep_tools": true, "name": "FluidSubtractCore"}},
+    {"command": "appearance.assign", "params": {"bodies": ["fluid_domain"], "color": "#18C6D9", "opacity": 0.55, "name": "Coolant 50-50 Water-Glycol"}}
+  ]
+}

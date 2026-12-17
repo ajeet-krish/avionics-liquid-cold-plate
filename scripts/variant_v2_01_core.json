@@ -1,0 +1,576 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "2 * (header_inner_x - fin_tip_r)",
+        "width": "par_fin_t",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "center": [
+          0,
+          "-35 mm",
+          "(base_floor_t - 0.1 mm + base_height) / 2"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin1Stem"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-(header_inner_x - fin_tip_r)",
+          "-35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin1EndL"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "header_inner_x - fin_tip_r",
+          "-35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin1EndR"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "2 * (header_inner_x - fin_tip_r)",
+        "width": "par_fin_t",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "center": [
+          0,
+          "-28 mm",
+          "(base_floor_t - 0.1 mm + base_height) / 2"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin2Stem"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-(header_inner_x - fin_tip_r)",
+          "-28 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin2EndL"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "header_inner_x - fin_tip_r",
+          "-28 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin2EndR"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "2 * (header_inner_x - fin_tip_r)",
+        "width": "par_fin_t",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "center": [
+          0,
+          "-21 mm",
+          "(base_floor_t - 0.1 mm + base_height) / 2"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin3Stem"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-(header_inner_x - fin_tip_r)",
+          "-21 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin3EndL"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "header_inner_x - fin_tip_r",
+          "-21 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin3EndR"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "2 * (header_inner_x - fin_tip_r)",
+        "width": "par_fin_t",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "center": [
+          0,
+          "-14 mm",
+          "(base_floor_t - 0.1 mm + base_height) / 2"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin4Stem"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-(header_inner_x - fin_tip_r)",
+          "-14 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin4EndL"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "header_inner_x - fin_tip_r",
+          "-14 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin4EndR"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "2 * (header_inner_x - fin_tip_r)",
+        "width": "par_fin_t",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "center": [
+          0,
+          "-7 mm",
+          "(base_floor_t - 0.1 mm + base_height) / 2"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin5Stem"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-(header_inner_x - fin_tip_r)",
+          "-7 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin5EndL"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "header_inner_x - fin_tip_r",
+          "-7 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin5EndR"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "2 * (header_inner_x - fin_tip_r)",
+        "width": "par_fin_t",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "center": [
+          0,
+          "0 mm",
+          "(base_floor_t - 0.1 mm + base_height) / 2"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin6Stem"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-(header_inner_x - fin_tip_r)",
+          "0 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin6EndL"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "header_inner_x - fin_tip_r",
+          "0 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin6EndR"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "2 * (header_inner_x - fin_tip_r)",
+        "width": "par_fin_t",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "center": [
+          0,
+          "7 mm",
+          "(base_floor_t - 0.1 mm + base_height) / 2"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin7Stem"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-(header_inner_x - fin_tip_r)",
+          "7 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin7EndL"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "header_inner_x - fin_tip_r",
+          "7 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin7EndR"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "2 * (header_inner_x - fin_tip_r)",
+        "width": "par_fin_t",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "center": [
+          0,
+          "14 mm",
+          "(base_floor_t - 0.1 mm + base_height) / 2"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin8Stem"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-(header_inner_x - fin_tip_r)",
+          "14 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin8EndL"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "header_inner_x - fin_tip_r",
+          "14 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin8EndR"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "2 * (header_inner_x - fin_tip_r)",
+        "width": "par_fin_t",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "center": [
+          0,
+          "21 mm",
+          "(base_floor_t - 0.1 mm + base_height) / 2"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin9Stem"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-(header_inner_x - fin_tip_r)",
+          "21 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin9EndL"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "header_inner_x - fin_tip_r",
+          "21 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin9EndR"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "2 * (header_inner_x - fin_tip_r)",
+        "width": "par_fin_t",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "center": [
+          0,
+          "28 mm",
+          "(base_floor_t - 0.1 mm + base_height) / 2"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin10Stem"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-(header_inner_x - fin_tip_r)",
+          "28 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin10EndL"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "header_inner_x - fin_tip_r",
+          "28 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin10EndR"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "2 * (header_inner_x - fin_tip_r)",
+        "width": "par_fin_t",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "center": [
+          0,
+          "35 mm",
+          "(base_floor_t - 0.1 mm + base_height) / 2"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin11Stem"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "-(header_inner_x - fin_tip_r)",
+          "35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin11EndL"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "2 * fin_tip_r",
+        "height": "base_height - base_floor_t + 0.1 mm",
+        "base": [
+          "header_inner_x - fin_tip_r",
+          "35 mm",
+          "base_floor_t - 0.1 mm"
+        ],
+        "operation": "join",
+        "targets": [
+          "coldplate_base"
+        ],
+        "name": "Fin11EndR"
+      }
+    }
+  ]
+}
