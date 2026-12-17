@@ -80,7 +80,7 @@ def build_v3_pinfin():
                     [f"{x} mm", f"{y} mm", CORE_Z_START],
                 )
             )
-    for x in (-32, -16, 0, 16, 32):
+    for x in (-48, -32, -16, 0, 16, 32, 48):
         for y in (-35, -25, -15, -5, 5, 15, 25, 35):
             index += 1
             commands.append(
@@ -90,7 +90,7 @@ def build_v3_pinfin():
                     [f"{x} mm", f"{y} mm", CORE_Z_START],
                 )
             )
-    assert index == 82, index
+    assert index == 98, index
     return {"commands": commands}
 
 
