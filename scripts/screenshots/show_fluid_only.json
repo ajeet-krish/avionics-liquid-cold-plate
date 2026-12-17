@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "browser.visibility", "params": {"visible": true, "items": ["fluid_domain"]}},
+    {"command": "browser.visibility", "params": {"visible": false, "items": ["coldplate_base", "coldplate_lid", "oring_seal"]}}
+  ]
+}

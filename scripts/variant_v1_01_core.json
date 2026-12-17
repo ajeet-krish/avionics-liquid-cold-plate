@@ -1,0 +1,21 @@
+{
+  "commands": [
+    {"command": "solid.box", "params": {"length": "112 mm", "width": "serp_baffle_t", "height": "base_height - base_floor_t + 0.1 mm", "center": ["-6 mm", "-30 mm", "(base_floor_t - 0.1 mm + base_height) / 2"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle1Stem"}},
+    {"command": "solid.cylinder", "params": {"diameter": "2 * serp_tip_r", "height": "base_height - base_floor_t + 0.1 mm", "base": ["50 mm", "-30 mm", "base_floor_t - 0.1 mm"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle1Tip"}},
+
+    {"command": "solid.box", "params": {"length": "112 mm", "width": "serp_baffle_t", "height": "base_height - base_floor_t + 0.1 mm", "center": ["6 mm", "-18 mm", "(base_floor_t - 0.1 mm + base_height) / 2"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle2Stem"}},
+    {"command": "solid.cylinder", "params": {"diameter": "2 * serp_tip_r", "height": "base_height - base_floor_t + 0.1 mm", "base": ["-50 mm", "-18 mm", "base_floor_t - 0.1 mm"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle2Tip"}},
+
+    {"command": "solid.box", "params": {"length": "112 mm", "width": "serp_baffle_t", "height": "base_height - base_floor_t + 0.1 mm", "center": ["-6 mm", "-6 mm", "(base_floor_t - 0.1 mm + base_height) / 2"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle3Stem"}},
+    {"command": "solid.cylinder", "params": {"diameter": "2 * serp_tip_r", "height": "base_height - base_floor_t + 0.1 mm", "base": ["50 mm", "-6 mm", "base_floor_t - 0.1 mm"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle3Tip"}},
+
+    {"command": "solid.box", "params": {"length": "112 mm", "width": "serp_baffle_t", "height": "base_height - base_floor_t + 0.1 mm", "center": ["6 mm", "6 mm", "(base_floor_t - 0.1 mm + base_height) / 2"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle4Stem"}},
+    {"command": "solid.cylinder", "params": {"diameter": "2 * serp_tip_r", "height": "base_height - base_floor_t + 0.1 mm", "base": ["-50 mm", "6 mm", "base_floor_t - 0.1 mm"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle4Tip"}},
+
+    {"command": "solid.box", "params": {"length": "112 mm", "width": "serp_baffle_t", "height": "base_height - base_floor_t + 0.1 mm", "center": ["-6 mm", "18 mm", "(base_floor_t - 0.1 mm + base_height) / 2"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle5Stem"}},
+    {"command": "solid.cylinder", "params": {"diameter": "2 * serp_tip_r", "height": "base_height - base_floor_t + 0.1 mm", "base": ["50 mm", "18 mm", "base_floor_t - 0.1 mm"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle5Tip"}},
+
+    {"command": "solid.box", "params": {"length": "112 mm", "width": "serp_baffle_t", "height": "base_height - base_floor_t + 0.1 mm", "center": ["6 mm", "30 mm", "(base_floor_t - 0.1 mm + base_height) / 2"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle6Stem"}},
+    {"command": "solid.cylinder", "params": {"diameter": "2 * serp_tip_r", "height": "base_height - base_floor_t + 0.1 mm", "base": ["-50 mm", "30 mm", "base_floor_t - 0.1 mm"], "operation": "join", "targets": ["coldplate_base"], "name": "Baffle6Tip"}}
+  ]
+}
