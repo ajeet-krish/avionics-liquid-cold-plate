@@ -6,6 +6,7 @@
 - Regenerate V2 and V3 core scripts: `python3 scripts/generate_core_scripts.py`
 - Check rebuilt metrics only: `python3 scripts/check_build_metrics.py build`
 - Re-render screenshots from a saved variant with `solidcraft-cli snapshot` and the visibility scripts in `scripts/screenshots/`
+- Build the 3-sheet Rev B drawing package: `python3 scripts/drawings/build_drawings.py --sheet all`
 - Validate JSON audit: `python3 -m json.tool audit/verification.json > /dev/null`
 
 ## Conventions
@@ -18,7 +19,7 @@
 - Finishing chamfers are 0.6 mm on lid top, base bottom, lug tops, and pad tops only. Keep all Z = 14 seam edges, hole rims, sealing land, and internal fluid edges sharp.
 - O-ring is a compressed stadium 1.80 x 1.35 mm, not a circular torus.
 - No em dashes, double hyphens, or dash equivalents in prose. Avoid double hyphens in commands where possible.
-- No 2D engineering drawings until the 3D geometry is separately audited and released for drawings.
+- 2D drawings are released only after the 3D geometry is audited and locked. The Rev B V3 drawing package is in `drawings/`.
 
 ## Project Map
 
@@ -28,6 +29,8 @@
 | `variants/` | Parametric variant .sc files for serpentine, parallel, and pin-fin cores |
 | `scripts/` | Reproducible SolidCraft JSON command scripts, generator, rebuild, and checks |
 | `scripts/screenshots/` | Visibility scripts for matched screenshot types |
+| `scripts/drawings/build_drawings.py` | Builds the 3-sheet Rev B drawing package and exports `.scdwg`, PDF, and 300 DPI PNG files |
+| `drawings/` | Released Rev B drawings: `CP-101-ASSY`, `CP-101-001`, `CP-101-002` plus combined package PDF |
 | `exports/<variant>/` | Assembly, fluid-only, and full CHT STEP files |
 | `screenshots/<variant>/` | Four matched 1600 x 1200 PNG views |
 | `audit/verification.json` | Machine-readable measured values and checks |
@@ -44,6 +47,7 @@
 | 4 | V2 parallel core and conformal fluid domain (Batch 3) | Complete |
 | 5 | V3 pin-fin core and conformal fluid domain (Batch 3) | Complete |
 | 6 | Verification, STEP exports, matched screenshots, summary, rebuild check | Complete |
+| 7 | Rev B geometry update, 3-sheet ASME Y14.5-2018 A3 drawing package, Rev B audit and documentation refresh | Complete |
 
 ## Deep Docs
 

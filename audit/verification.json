@@ -1,5 +1,6 @@
 {
   "project": "Avionics Liquid Cold Plate",
+  "revision": "B",
   "date": "2026-12-17",
   "units": {
     "length": "mm",
@@ -16,21 +17,64 @@
     "all_closed": true,
     "interference_count": 0,
     "bodies": {
-      "coldplate_base": {"volume_mm3": 164332.69640478387, "faces": 169},
-      "coldplate_lid": {"volume_mm3": 82200.02398458812, "faces": 80},
-      "oring_seal": {"volume_mm3": 884.2639810131989, "faces": 26}
+      "coldplate_base": {
+        "volume_mm3": 164162.33639523434,
+        "faces": 169
+      },
+      "coldplate_lid": {
+        "volume_mm3": 82200.02398458812,
+        "faces": 80
+      },
+      "oring_seal": {
+        "volume_mm3": 884.2639810131989,
+        "faces": 26
+      }
     },
-    "overall_bbox_mm": {"min": [-98.0, -76.0, 0.0], "max": [98.0, 76.0, 19.5]},
+    "overall_bbox_mm": {
+      "min": [
+        -98.0,
+        -76.0,
+        -0.0
+      ],
+      "max": [
+        98.0,
+        76.0,
+        19.5
+      ]
+    },
     "hole_audit": {
       "base": {
-        "m4_tap_blind": {"diameter_mm": 3.3, "depth_mm": 9.0, "count": 12},
-        "m5_lug_through": {"diameter_mm": 5.5, "depth_mm": 8.0, "count": 4},
-        "port_bores": {"diameter_mm": 6.0, "count": 2}
+        "m4_tap_blind": {
+          "diameter_mm": 3.3,
+          "depth_mm": 9.0,
+          "count": 12
+        },
+        "m5_lug_through": {
+          "diameter_mm": 5.5,
+          "depth_mm": 8.0,
+          "count": 4
+        },
+        "port_bores": {
+          "diameter_mm": 6.0,
+          "count": 2
+        }
       },
       "lid": {
-        "m4_clearance_through": {"diameter_mm": 4.5, "depth_mm": 4.0, "count": 12},
-        "m3_pad_blind": {"diameter_mm": 2.5, "depth_mm": 3.5, "count": 8}
+        "m4_clearance_through": {
+          "diameter_mm": 4.5,
+          "depth_mm": 4.0,
+          "count": 12
+        },
+        "m3_pad_blind": {
+          "diameter_mm": 2.5,
+          "depth_mm": 3.5,
+          "count": 8
+        }
       }
+    },
+    "datums_mm": {
+      "cavity_corner_r": 2.5,
+      "port_y": 35.0
     }
   },
   "variants": {
@@ -41,31 +85,75 @@
       "fluid_single_body": true,
       "interference_count": 0,
       "interference_pairs_checked": 6,
-      "overall_bbox_mm": {"min": [-98.0, -76.0, 0.0], "max": [98.0, 76.0, 19.5]},
+      "overall_bbox_mm": {
+        "min": [
+          -98.0,
+          -76.0,
+          -0.0
+        ],
+        "max": [
+          98.0,
+          76.0,
+          19.5
+        ]
+      },
       "measured": {
-        "base_volume_mm3": 179088.3689623524,
+        "base_volume_mm3": 178918.0089528028,
         "lid_volume_mm3": 82200.02398458812,
         "oring_volume_mm3": 884.2639810131989,
-        "fluid_volume_mm3": 97151.25263510706,
-        "fluid_total_area_mm2": 37805.69455255411,
+        "fluid_volume_mm3": 97321.6126446567,
+        "fluid_total_area_mm2": 37877.42020152655,
         "fluid_end_cap_area_mm2": 56.548667764616276,
-        "core_added_volume_mm3": 14755.672557568557,
+        "core_added_volume_mm3": 14755.672557568469,
         "core_analytic_volume_mm3": 14755.67255757
       },
       "derived": {
-        "base_volume_cm3": 179.088369,
+        "base_volume_cm3": 178.918009,
         "lid_volume_cm3": 82.200024,
         "oring_volume_cm3": 0.884264,
-        "dry_assembly_mass_g": 706.628204,
-        "fluid_volume_cm3": 97.151253,
-        "coolant_mass_g": 103.466084,
-        "wetted_area_cm2": 377.491459
+        "dry_assembly_mass_g": 706.168232,
+        "fluid_volume_cm3": 97.321613,
+        "coolant_mass_g": 103.647517,
+        "wetted_area_cm2": 378.208715
       },
       "topology": {
-        "coldplate_base": {"faces": 204, "edges": 495, "surface_types": {"plane": 89, "cylinder": 67, "cone": 34, "torus": 12, "other": 2}},
-        "coldplate_lid": {"faces": 80, "edges": 180, "surface_types": {"plane": 36, "cylinder": 32, "cone": 12}},
-        "oring_seal": {"faces": 34, "edges": 80, "surface_types": {"plane": 2, "cylinder": 16, "torus": 16}},
-        "fluid_domain": {"faces": 41, "edges": 117, "surface_types": {"plane": 26, "cylinder": 15}}
+        "coldplate_base": {
+          "faces": 204,
+          "edges": 489,
+          "surface_types": {
+            "cone": 34,
+            "cylinder": 67,
+            "other": 2,
+            "plane": 89,
+            "torus": 12
+          }
+        },
+        "coldplate_lid": {
+          "faces": 80,
+          "edges": 180,
+          "surface_types": {
+            "cone": 12,
+            "cylinder": 32,
+            "plane": 36
+          }
+        },
+        "oring_seal": {
+          "faces": 34,
+          "edges": 80,
+          "surface_types": {
+            "cylinder": 16,
+            "plane": 2,
+            "torus": 16
+          }
+        },
+        "fluid_domain": {
+          "faces": 41,
+          "edges": 111,
+          "surface_types": {
+            "cylinder": 15,
+            "plane": 26
+          }
+        }
       },
       "exports": {
         "assembly_step_solids": 3,
@@ -80,31 +168,75 @@
       "fluid_single_body": true,
       "interference_count": 0,
       "interference_pairs_checked": 6,
-      "overall_bbox_mm": {"min": [-98.0, -76.0, 0.0], "max": [98.0, 76.0, 19.5]},
+      "overall_bbox_mm": {
+        "min": [
+          -98.0,
+          -76.0,
+          -0.0
+        ],
+        "max": [
+          98.0,
+          76.0,
+          19.5
+        ]
+      },
       "measured": {
-        "base_volume_mm3": 187944.82911586837,
+        "base_volume_mm3": 187774.4691063188,
         "lid_volume_mm3": 82200.02398458812,
         "oring_volume_mm3": 884.2639810131989,
-        "fluid_volume_mm3": 88294.79248159111,
-        "fluid_total_area_mm2": 45460.349377128485,
+        "fluid_volume_mm3": 88465.1524911407,
+        "fluid_total_area_mm2": 45532.07502610093,
         "fluid_end_cap_area_mm2": 56.548667764616276,
-        "core_added_volume_mm3": 23612.132711084493,
+        "core_added_volume_mm3": 23612.132711084472,
         "core_analytic_volume_mm3": 23612.13271108
       },
       "derived": {
-        "base_volume_cm3": 187.944829,
+        "base_volume_cm3": 187.774469,
         "lid_volume_cm3": 82.200024,
         "oring_volume_cm3": 0.884264,
-        "dry_assembly_mass_g": 730.540647,
-        "fluid_volume_cm3": 88.294792,
-        "coolant_mass_g": 94.033954,
-        "wetted_area_cm2": 454.038007
+        "dry_assembly_mass_g": 730.080675,
+        "fluid_volume_cm3": 88.465152,
+        "coolant_mass_g": 94.215387,
+        "wetted_area_cm2": 454.755264
       },
       "topology": {
-        "coldplate_base": {"faces": 243, "edges": 579, "surface_types": {"plane": 104, "cylinder": 91, "cone": 34, "torus": 12, "other": 2}},
-        "coldplate_lid": {"faces": 80, "edges": 180, "surface_types": {"plane": 36, "cylinder": 32, "cone": 12}},
-        "oring_seal": {"faces": 34, "edges": 80, "surface_types": {"plane": 2, "cylinder": 16, "torus": 16}},
-        "fluid_domain": {"faces": 69, "edges": 201, "surface_types": {"plane": 30, "cylinder": 39}}
+        "coldplate_base": {
+          "faces": 243,
+          "edges": 573,
+          "surface_types": {
+            "cone": 34,
+            "cylinder": 91,
+            "other": 2,
+            "plane": 104,
+            "torus": 12
+          }
+        },
+        "coldplate_lid": {
+          "faces": 80,
+          "edges": 180,
+          "surface_types": {
+            "cone": 12,
+            "cylinder": 32,
+            "plane": 36
+          }
+        },
+        "oring_seal": {
+          "faces": 34,
+          "edges": 80,
+          "surface_types": {
+            "cylinder": 16,
+            "plane": 2,
+            "torus": 16
+          }
+        },
+        "fluid_domain": {
+          "faces": 69,
+          "edges": 195,
+          "surface_types": {
+            "cylinder": 39,
+            "plane": 30
+          }
+        }
       },
       "exports": {
         "assembly_step_solids": 3,
@@ -113,37 +245,81 @@
       }
     },
     "coldplate_v3_pinfin": {
-      "core_type": "staggered cylindrical pin-fin array, 82 pins, 12 mm headers",
+      "core_type": "staggered cylindrical pin-fin array, 98 pins, 11 mm headers",
       "body_count": 4,
       "all_bodies_closed": true,
       "fluid_single_body": true,
       "interference_count": 0,
       "interference_pairs_checked": 6,
-      "overall_bbox_mm": {"min": [-98.0, -76.0, 0.0], "max": [98.0, 76.0, 19.5]},
+      "overall_bbox_mm": {
+        "min": [
+          -98.0,
+          -76.0,
+          -0.0
+        ],
+        "max": [
+          98.0,
+          76.0,
+          19.5
+        ]
+      },
       "measured": {
-        "base_volume_mm3": 175667.56269893592,
+        "base_volume_mm3": 177708.88391751357,
         "lid_volume_mm3": 82200.02398458812,
         "oring_volume_mm3": 884.2639810131989,
-        "fluid_volume_mm3": 100572.05889852392,
-        "fluid_total_area_mm2": 35035.18050673589,
+        "fluid_volume_mm3": 98530.7376799464,
+        "fluid_total_area_mm2": 36916.46352417607,
         "fluid_end_cap_area_mm2": 56.548667764616276,
-        "core_added_volume_mm3": 11334.866294152055,
-        "core_analytic_volume_mm3": 11334.86629415
+        "core_added_volume_mm3": 13546.54752227923,
+        "core_analytic_volume_mm3": 13546.54752228
       },
       "derived": {
-        "base_volume_cm3": 175.667563,
+        "base_volume_cm3": 177.708884,
         "lid_volume_cm3": 82.200024,
         "oring_volume_cm3": 0.884264,
-        "dry_assembly_mass_g": 697.392027,
-        "fluid_volume_cm3": 100.572059,
-        "coolant_mass_g": 107.109243,
-        "wetted_area_cm2": 349.786318
+        "dry_assembly_mass_g": 702.903595,
+        "fluid_volume_cm3": 98.530738,
+        "coolant_mass_g": 104.935236,
+        "wetted_area_cm2": 368.599149
       },
       "topology": {
-        "coldplate_base": {"faces": 341, "edges": 660, "surface_types": {"plane": 153, "cylinder": 140, "cone": 34, "torus": 12, "other": 2}},
-        "coldplate_lid": {"faces": 80, "edges": 180, "surface_types": {"plane": 36, "cylinder": 32, "cone": 12}},
-        "oring_seal": {"faces": 34, "edges": 80, "surface_types": {"plane": 2, "cylinder": 16, "torus": 16}},
-        "fluid_domain": {"faces": 96, "edges": 282, "surface_types": {"plane": 8, "cylinder": 88}}
+        "coldplate_base": {
+          "faces": 373,
+          "edges": 702,
+          "surface_types": {
+            "cone": 34,
+            "cylinder": 156,
+            "other": 2,
+            "plane": 169,
+            "torus": 12
+          }
+        },
+        "coldplate_lid": {
+          "faces": 80,
+          "edges": 180,
+          "surface_types": {
+            "cone": 12,
+            "cylinder": 32,
+            "plane": 36
+          }
+        },
+        "oring_seal": {
+          "faces": 34,
+          "edges": 80,
+          "surface_types": {
+            "cylinder": 16,
+            "plane": 2,
+            "torus": 16
+          }
+        },
+        "fluid_domain": {
+          "faces": 112,
+          "edges": 324,
+          "surface_types": {
+            "cylinder": 104,
+            "plane": 8
+          }
+        }
       },
       "exports": {
         "assembly_step_solids": 3,
