@@ -29,8 +29,8 @@
 | `variants/` | Parametric variant .sc files for serpentine, parallel, and pin-fin cores |
 | `scripts/` | Reproducible SolidCraft JSON command scripts, generator, rebuild, and checks |
 | `scripts/screenshots/` | Visibility scripts for matched screenshot types |
-| `scripts/drawings/build_drawings.py` | Builds the 3-sheet Rev B drawing package and exports `.scdwg`, PDF, and 300 DPI PNG files |
-| `drawings/` | Released Rev B drawings: `CP-101-ASSY`, `CP-101-001`, `CP-101-002` plus combined package PDF |
+| `scripts/drawings/build_drawings.py` | Builds and exports the 3-sheet Rev B2 drawing package as `.scdwg`, PDF, 300 DPI PNG, and combined PDF |
+| `drawings/` | Released Rev B2 drawings: `CP-101-ASSY_revB2`, `CP-101-001_revB2`, `CP-101-002_revB2` plus combined `coldplate_v3_drawing_package_revB2.pdf` and Rev B archive |
 | `exports/<variant>/` | Assembly, fluid-only, and full CHT STEP files |
 | `screenshots/<variant>/` | Four matched 1600 x 1200 PNG views |
 | `audit/verification.json` | Machine-readable measured values and checks |
@@ -48,6 +48,7 @@
 | 5 | V3 pin-fin core and conformal fluid domain (Batch 3) | Complete |
 | 6 | Verification, STEP exports, matched screenshots, summary, rebuild check | Complete |
 | 7 | Rev B geometry update, 3-sheet ASME Y14.5-2018 A3 drawing package, Rev B audit and documentation refresh | Complete |
+| 8 | Rev B2 drafting cleanup on all 3 sheets, FOR MFG status, Rev B2 exports, combined revB2 PDF, and README technical report restructure | Complete |
 
 ## Deep Docs
 

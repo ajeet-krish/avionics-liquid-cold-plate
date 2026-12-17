@@ -411,8 +411,8 @@ def finalize_sheet(sb: "SheetBuilder", name: str) -> None:
 
 
 def combine_pdfs() -> None:
-    out = FINAL_DIR / "coldplate_v3_drawing_package_revB.pdf"
-    pdfs = [FINAL_DIR / f"{name}.pdf" for name in ("CP-101-ASSY", "CP-101-001", "CP-101-002")]
+    out = FINAL_DIR / "coldplate_v3_drawing_package_revB2.pdf"
+    pdfs = [FINAL_DIR / f"{name}_revB2.pdf" for name in ("CP-101-ASSY", "CP-101-001", "CP-101-002")]
     subprocess.run(["pdfunite", *[str(p) for p in pdfs], str(out)], check=True)
     print(f"Combined PDF: {out}")
 
@@ -433,9 +433,9 @@ def build_sheet1() -> None:
         "general_tolerances": "ISO 2768-mK",
         "scale": "0.75:1",
         "document_type": "ASSEMBLY",
-        "document_status": "RELEASED",
+        "document_status": "FOR MFG",
         "department": "MECHANICAL ENG",
-        "revision": "Rev B",
+        "revision": "Rev B2",
     }
     config = {"projection": "third", "units": "mm", "language": "en"}
     commands = [
@@ -565,7 +565,7 @@ def build_sheet1() -> None:
             dim_cmd(
                 Top,
                 {"overall": {"body": "coldplate_lid", "direction": "vertical"}},
-                line_through_mm=[196, 194],
+                text_to_mm=[190, 211],
                 decimals=1,
             ),
         ),
@@ -574,7 +574,7 @@ def build_sheet1() -> None:
             dim_cmd(
                 Top,
                 {"overall": {"body": "coldplate_base", "direction": "vertical"}},
-                line_through_mm=[23.5, 194],
+                line_through_mm=[21, 194],
                 decimals=1,
             ),
         ),
@@ -604,7 +604,7 @@ def build_sheet1() -> None:
                         "direction": "vertical",
                     }
                 },
-                line_through_mm=[216, 194],
+                line_through_mm=[224, 194],
                 decimals=1,
             ),
         ),
@@ -619,7 +619,7 @@ def build_sheet1() -> None:
                         "direction": "vertical",
                     }
                 },
-                line_through_mm=[234, 194],
+                line_through_mm=[244, 194],
                 decimals=1,
             ),
         ),
@@ -634,7 +634,7 @@ def build_sheet1() -> None:
                         "direction": "vertical",
                     }
                 },
-                line_through_mm=[203, 213],
+                line_through_mm=[208, 213],
                 decimals=1,
             ),
         ),
@@ -649,7 +649,7 @@ def build_sheet1() -> None:
                         "direction": "vertical",
                     }
                 },
-                line_through_mm=[25, 187],
+                line_through_mm=[33, 187],
                 decimals=1,
             ),
         ),
@@ -749,7 +749,7 @@ def build_sheet1() -> None:
             dim_cmd(
                 Sec,
                 {"faces": {"a": B0, "b": Lugtop, "direction": "vertical"}},
-                line_through_mm=[21, 91],
+                line_through_mm=[16, 91],
                 decimals=1,
             ),
         ),
@@ -779,12 +779,13 @@ def build_sheet1() -> None:
         "5. INTERNAL CORE SHOWN: V3 STAGGERED PIN-FIN (98 PINS). INTERCHANGEABLE\n"
         "   WITH V1 SERPENTINE AND V2 PARALLEL CORES ON IDENTICAL ENVELOPE.\n"
         "6. V3 WET COOLANT MASS: 104.935 g (50/50 WATER-GLYCOL AT 1065 kg/m^3).\n"
-        "7. APPLY THIN BOLTED LID-TO-FIN THERMAL INTERFACE MATERIAL (TIM) TO PIN TOP\n"
-        "   AND CAVITY PERIMETER LAND CONTACTS BEFORE FINAL LID TORQUE."
+        "7. KEEP O-RING SEALING LAND CLEAN AND DRY. BOLTED PIN-TO-LID CONTACT IS DRY\n"
+        "   METAL-TO-METAL (OPTIONAL DIE-CUT FOIL SHIM ON PIN TIPS ONLY; DO NOT APPLY\n"
+        "   THERMAL GREASE TO WETTED SURFACES OR SEALING LAND)."
     )
     sb.run(
         [
-            note({"sheet": sb.sheet_id}, [16, 58], notes_text, cap=2.1, align="left"),
+            note({"sheet": sb.sheet_id}, [16, 53], notes_text, cap=2.1, align="left"),
             note(
                 {"sheet": sb.sheet_id},
                 [286, 107],
@@ -824,7 +825,7 @@ def build_sheet1() -> None:
         "notes",
     )
 
-    # Attached leader notes for lug pattern, pad centers, and port centerline.
+    # Attached leader note for the lug pattern.
     sb.run(
         [
             {
@@ -837,29 +838,39 @@ def build_sheet1() -> None:
                     "align": "left",
                 },
             },
-            {
-                "command": "drawing.note.add",
-                "params": {
-                    "anchor": {"edge": {"view": Top, "edge": [-26, 25.4, 19.5]}},
-                    "at": [-19.5, -2],
-                    "content": "PAD 1 CENTER\nX = -26.0, Y = 0.0",
-                    "cap_mm": 1.9,
-                    "align": "center",
-                },
-            },
-            {
-                "command": "drawing.note.add",
-                "params": {
-                    "anchor": {"edge": {"view": Top, "edge": [34, 25.4, 19.5]}},
-                    "at": [25.5, -2],
-                    "content": "PAD 2 CENTER\nX = +34.0, Y = 0.0",
-                    "cap_mm": 1.9,
-                    "align": "center",
-                },
-            },
         ],
         "leader_notes",
     )
+
+    # Pad center marks with leaders to the pad center notes.
+    pad_pieces: list[dict[str, Any]] = []
+    for wx, py_label, line2 in (
+        (-26.0, "PAD 1 CENTER", "X = -26.0, Y = 0.0"),
+        (34.0, "PAD 2 CENTER", "X = +34.0, Y = 0.0"),
+    ):
+        px = 110.0 + wx * 0.75
+        py = 194.0
+        pad_pieces.extend(
+            [
+                line_stroke([px - 4.5, py], [px + 4.5, py], "thin"),
+                line_stroke([px, py - 4.5], [px, py + 4.5], "thin"),
+                {
+                    "stroke": {
+                        "path": [
+                            {"type": "arc", "center": [px, py], "radius": 1.5, "start": 0, "sweep": 3.141592653589793},
+                            {"type": "arc", "center": [px, py], "radius": 1.5, "start": 3.141592653589793, "sweep": 3.141592653589793},
+                        ],
+                        "line": "thin",
+                    }
+                },
+                line_stroke([px, py - 8.6], [px, py - 3.4], "thin"),
+                line_stroke([px - 0.7, py - 4.5], [px, py - 3.4], "thin"),
+                line_stroke([px + 0.7, py - 4.5], [px, py - 3.4], "thin"),
+                text_piece([px, py - 10.2], py_label, cap=1.9, align="centre"),
+                text_piece([px, py - 13.2], line2, cap=1.9, align="centre"),
+            ]
+        )
+    place_sheet_symbol(sb, "PAD_CENTERS", pad_pieces, "pad_centers")
 
     # Item balloons on Section A-A: 1 base, 2 lid, 3 O-ring.
     define_item_balloon(sb, "BALLOON_1", "1", [44, 108], [42, 84.25])
@@ -885,7 +896,7 @@ def build_sheet1() -> None:
         ],
         "preview_export",
     )
-    finalize_sheet(sb, "CP-101-ASSY")
+    finalize_sheet(sb, "CP-101-ASSY_revB2")
     print(f"Sheet 1 preview: {preview}")
     print("IDs:", json.dumps(sb.ids, indent=2))
 
@@ -906,9 +917,9 @@ def build_sheet2() -> None:
         "general_tolerances": "ISO 2768-mK",
         "scale": "0.75:1",
         "document_type": "PART DRAWING",
-        "document_status": "RELEASED",
+        "document_status": "FOR MFG",
         "department": "MECHANICAL ENG",
-        "revision": "Rev B",
+        "revision": "Rev B2",
     }
     base_only_hide = [
         {"body": "coldplate_lid"},
@@ -1062,12 +1073,12 @@ def build_sheet2() -> None:
         ("sec_base14", dim_cmd(Sec, {"faces": {"a": B0, "b": Btop, "direction": "vertical"}}, line_through_mm=[251, 100], decimals=1)),
         ("sec_cav11", dim_cmd(Sec, {"faces": {"a": Btop, "b": Floor, "direction": "vertical"}}, line_through_mm=[269, 100], decimals=1)),
         ("sec_boss18", dim_cmd(Sec, {"faces": {"a": Tip, "b": SideX, "direction": "horizontal"}}, line_through_mm=[51, 116], decimals=1)),
-        ("sec_bossod12", dim_cmd(Sec, {"cylinder": {"face": BossCyl}}, offset_mm=8, decimals=2)),
+        ("sec_bossod12", dim_cmd(Sec, {"cylinder": {"face": BossCyl}}, offset_mm=18, decimals=2)),
         ("sec_bore6", dim_cmd(Sec, {"cylinder": {"face": BoreCyl}}, offset_mm=8, decimals=2)),
-        ("m4_size", dim_cmd(Top, {"radial": {"edge": [73.65, 52, 14]}}, override_text="12X Ø3.3 TAP", text_to_mm=[205, 244], decimals=2)),
+        ("m4_size", dim_cmd(Top, {"radial": {"edge": [73.65, 52, 14]}}, override_text=" ", text_to_mm=[202, 242], decimals=2)),
         ("m5_b_dim", dim_cmd(Top, {"radial": {"edge": [-61.25, -68, 8]}}, override_text="Ø5.5", text_to_mm=[22, 154], decimals=2)),
         ("m5_c_dim", dim_cmd(Top, {"radial": {"edge": [66.75, -68, 8]}}, override_text="Ø5.5", text_to_mm=[205, 154], decimals=2)),
-        ("m5_pat_dim", dim_cmd(Top, {"radial": {"edge": [66.75, 68, 8]}}, override_text="4X Ø5.5 THRU", text_to_mm=[205, 262], decimals=2)),
+        ("m5_pat_dim", dim_cmd(Top, {"radial": {"edge": [66.75, 68, 8]}}, override_text=" ", text_to_mm=[202, 269], decimals=2)),
     ]
     dim_results = sb.run([cmd for _, cmd in dim_specs], "dimensions")
     for (key, _), res in zip(dim_specs, dim_results):
@@ -1139,7 +1150,7 @@ def build_sheet2() -> None:
                     "view": Top,
                     "characteristic": "position",
                     "controls": {"dimension": sb.ids["m5_c_dim"]},
-                    "tolerance_mm": 0.10,
+                    "tolerance_mm": 0.05,
                     "diameter": True,
                     "datums": [{"letters": "A"}, {"letters": "B"}],
                     "at": [76, -69.2],
@@ -1155,7 +1166,7 @@ def build_sheet2() -> None:
                     "diameter": True,
                     "material": "maximum",
                     "datums": [{"letters": "A"}, {"letters": "B"}, {"letters": "C"}],
-                    "at": [76, 26],
+                    "at": [92, 20],
                 },
             },
             {
@@ -1168,7 +1179,7 @@ def build_sheet2() -> None:
                     "diameter": True,
                     "material": "maximum",
                     "datums": [{"letters": "A"}, {"letters": "B"}, {"letters": "C"}],
-                    "at": [76, 46],
+                    "at": [92, 47],
                 },
             },
             {
@@ -1176,7 +1187,7 @@ def build_sheet2() -> None:
                 "params": {
                     "view": Top,
                     "characteristic": "surface_profile",
-                    "controls": {"face": {"face": {"body": "coldplate_base", "index": 178}, "end": [-30, -22.5]}},
+                    "controls": {"face": {"face": {"body": "coldplate_base", "index": 364}, "end": [36, -3.75]}},
                     "tolerance_mm": 0.05,
                     "datums": [{"letters": "A"}],
                     "at": [116, -33],
@@ -1208,7 +1219,9 @@ def build_sheet2() -> None:
         "4. DEBURR ALL PORT INTERSECTIONS CLEANLY.\n"
         "5. CHROMATE CONVERSION COAT PER MIL-DTL-5541 TYPE II CLASS 3 FOR ELECTRICAL/THERMAL\n"
         "   CONDUCTIVITY AND CORROSION PROTECTION.\n"
-        "6. INTERPRET DIMENSIONS AND TOLERANCES PER ASME Y14.5-2018. ALL DIMENSIONS IN MM."
+        "6. INTERPRET DIMENSIONS AND TOLERANCES PER ASME Y14.5-2018. ALL DIMENSIONS IN MM.\n"
+        "7. ALL PATTERN DIMENSIONS CONTROLLING TRUE POSITION FEATURES ARE BASIC PER ASME Y14.5-2018.\n"
+        "8. 4X R8.0 PLATE CORNERS."
     )
     sb.run(
         [
@@ -1218,7 +1231,8 @@ def build_sheet2() -> None:
             note({"sheet": sb.sheet_id}, [240, 190], "PIN-FIN GRID: 98X Ø4.0 PINS, X = -48.0 TO +48.0\n8.0 X-PITCH, 10.0 Y-PITCH, 5.0 STAGGER, 11.0 HEADERS", cap=1.85, align="left"),
             note({"sheet": sb.sheet_id}, [228, 180.4], "98X", cap=1.9, align="left"),
             note({"sheet": sb.sheet_id}, [195, 128], "CAVITY POCKET 122.0 x 82.0, 4X R2.5 CORNERS\n11.0 DEEP FROM Z = 14.0, 3.0 FLOOR", cap=1.85, align="left"),
-            note({"sheet": sb.sheet_id}, [195, 268], "4X R8.0 PLATE CORNERS", cap=1.9, align="left"),
+            note({"sheet": sb.sheet_id}, [204, 269], "2X Ø5.5 THRU (REMAINING 2 LUGS,\n4X TOTAL ON [128.0] x [136.0] BASIC\nPATTERN, R8.0 TIPS, R2.0 ROOT BLENDS)", cap=1.85, align="left"),
+            note({"sheet": sb.sheet_id}, [204, 242], "12X M4 X 0.7 - 6H X 9.0 DP\n(Ø3.3 TAP DRILL) ON [144.0] x\n[104.0] BASIC PATTERN, [36.0] PITCH", cap=1.85, align="left"),
             note({"sheet": sb.sheet_id}, [345, 276], "ISOMETRIC REFERENCE", cap=2.3, align="center"),
             note({"sheet": sb.sheet_id}, [345, 270.5], "SCALE 0.5:1", cap=2.1, align="center"),
             note({"sheet": sb.sheet_id}, [340.5, 117], "DETAIL C  (SCALE 3:1)", cap=2.4, align="center"),
@@ -1230,18 +1244,6 @@ def build_sheet2() -> None:
 
     # Attached leader notes on the base top view.
     leader_notes = [
-        (
-            {"edge": {"view": Top, "edge": [73.65, 52, 14]}},
-            [128, 27],
-            "12X M4 X 0.7 - 6H X 9.0 DP\n(Ø3.3 TAP DRILL)\nON 144.0 x 104.0 PATTERN, 36.0 PITCH",
-            1.85,
-        ),
-        (
-            {"edge": {"view": Top, "edge": [66.75, 68, 8]}},
-            [128, 13],
-            "4X Ø5.5 THRU ON 128.0 x 136.0 PATTERN\nR8.0 TIPS, R2.0 ROOT BLENDS",
-            1.85,
-        ),
         (
             {"edge": {"view": Top, "edge": [66.7, 20, 14]}},
             [128, -1],
@@ -1274,19 +1276,17 @@ def build_sheet2() -> None:
         ]
 
     overlay: list[dict[str, Any]] = []
-    # C callout rectangle on Section B-B.
+    # Circular DETAIL C callout boundary on Section B-B around the left inlet wall and O-ring gland.
     overlay.append({
         "stroke": {
             "path": [
-                {"type": "line", "a": [58, 91.968], "b": [85, 91.968]},
-                {"type": "line", "a": [85, 91.968], "b": [85, 107.968]},
-                {"type": "line", "a": [85, 107.968], "b": [58, 107.968]},
-                {"type": "line", "a": [58, 107.968], "b": [58, 91.968]},
+                {"type": "arc", "center": [71.5, 100.0], "radius": 17.0, "start": 0, "sweep": 3.141592653589793},
+                {"type": "arc", "center": [71.5, 100.0], "radius": 17.0, "start": 3.141592653589793, "sweep": 3.141592653589793},
             ],
             "line": "thin",
         }
     })
-    overlay.append(text_piece([87, 105.5], "C", cap=2.6, align="left"))
+    overlay.append(text_piece([90.0, 112.0], "DETAIL C", cap=2.0, align="left"))
     # Detail C title block on the left of the enlarged section.
     overlay.append(text_piece([236, 166], "O-RING GLAND:", cap=2.2, align="left"))
     overlay.append(text_piece([236, 162], "WIDTH 2.40 +0.10/-0.00", cap=2.0, align="left"))
@@ -1336,7 +1336,7 @@ def build_sheet2() -> None:
         ],
         "preview_export",
     )
-    finalize_sheet(sb, "CP-101-001")
+    finalize_sheet(sb, "CP-101-001_revB2")
     print(f"Sheet 2 preview: {preview}")
     print("IDs:", json.dumps(sb.ids, indent=2))
 
@@ -1357,9 +1357,9 @@ def build_sheet3() -> None:
         "general_tolerances": "ISO 2768-mK",
         "scale": "0.75:1",
         "document_type": "PART DRAWING",
-        "document_status": "RELEASED",
+        "document_status": "FOR MFG",
         "department": "MECHANICAL ENG",
-        "revision": "Rev B",
+        "revision": "Rev B2",
     }
     lid_only_hide = [{"body": "coldplate_base"}, {"body": "oring_seal"}, {"body": "fluid_domain"}]
     res = sb.run(
@@ -1452,11 +1452,10 @@ def build_sheet3() -> None:
     dim_specs: list[tuple[str, dict[str, Any]]] = [
         ("lid_160", dim_cmd(Top, {"overall": {"body": "coldplate_lid", "direction": "horizontal"}}, line_through_mm=[118, 258], decimals=1)),
         ("lid_120", dim_cmd(Top, {"overall": {"body": "coldplate_lid", "direction": "vertical"}}, line_through_mm=[36, 200], decimals=1)),
-        ("m4_size", dim_cmd(Top, {"radial": {"edge": [74.25, 52, 18]}}, override_text="12X Ø4.5 THRU", text_to_mm=[205, 252], decimals=2)),
-        ("m3_size", dim_cmd(Top, {"radial": {"edge": [47.25, 21, 19.5]}}, override_text="8X Ø2.5 TAP DRILL", text_to_mm=[228, 225], decimals=2)),
+        ("m4_size", dim_cmd(Top, {"radial": {"edge": [74.25, 52, 18]}}, override_text=" ", text_to_mm=[202, 252], decimals=2)),
+        ("m3_size", dim_cmd(Top, {"radial": {"edge": [47.25, 21, 19.5]}}, override_text=" ", text_to_mm=[204, 219], decimals=2)),
         ("sec_lid4", dim_cmd(Sec, {"faces": {"a": LidBottom, "b": LidTop, "direction": "vertical"}}, line_through_mm=[270, 100], decimals=1)),
-        ("sec_pad1p5", dim_cmd(Sec, {"faces": {"a": LidTop, "b": Pad1Top, "direction": "vertical"}}, line_through_mm=[288, 100], decimals=1)),
-        ("sec_total5p5", dim_cmd(Sec, {"faces": {"a": LidBottom, "b": Pad1Top, "direction": "vertical"}}, line_through_mm=[306, 100], decimals=1)),
+        ("sec_total5p5", dim_cmd(Sec, {"faces": {"a": LidBottom, "b": Pad1Top, "direction": "vertical"}}, line_through_mm=[288, 100], decimals=1)),
     ]
     dim_results = sb.run([cmd for _, cmd in dim_specs], "dimensions")
     for (key, _), res in zip(dim_specs, dim_results):
@@ -1584,7 +1583,7 @@ def build_sheet3() -> None:
                     "diameter": True,
                     "material": "maximum",
                     "datums": [{"letters": "A"}, {"letters": "B"}, {"letters": "C"}],
-                    "at": [70, 41.5],
+                    "at": [86, 42],
                 },
             },
             {
@@ -1597,7 +1596,7 @@ def build_sheet3() -> None:
                     "diameter": True,
                     "material": "maximum",
                     "datums": [{"letters": "A"}, {"letters": "B"}, {"letters": "C"}],
-                    "at": [88, 14],
+                    "at": [88, 5],
                 },
             },
         ],
@@ -1615,7 +1614,8 @@ def build_sheet3() -> None:
         "4. CHROMATE CONVERSION COAT PER MIL-DTL-5541 TYPE II CLASS 3\n"
         "   (OR BARE MASKED THERMAL PADS FOR TIM INTERFACE).\n"
         "5. INTERPRET DIMENSIONS AND TOLERANCES PER ASME Y14.5-2018. ALL DIMENSIONS IN MM.\n"
-        "6. 0.6 x 45° CHAMFERS ON LID TOP OUTER RIM AND PAD TOP RIMS."
+        "6. 0.6 x 45° CHAMFERS ON LID TOP OUTER RIM AND PAD TOP RIMS.\n"
+        "7. ALL PATTERN DIMENSIONS CONTROLLING TRUE POSITION FEATURES ARE BASIC PER ASME Y14.5-2018."
     )
     sb.run(
         [
@@ -1624,6 +1624,9 @@ def build_sheet3() -> None:
             note({"sheet": sb.sheet_id}, [338, 279], "ISOMETRIC REFERENCE", cap=2.3, align="center"),
             note({"sheet": sb.sheet_id}, [338, 274], "SCALE 0.5:1", cap=2.1, align="center"),
             note({"sheet": sb.sheet_id}, [190, 265], "4X R8.0 CORNERS", cap=1.9, align="left"),
+            note({"sheet": sb.sheet_id}, [204, 252], "12X Ø4.5 THRU", cap=1.85, align="left"),
+            note({"sheet": sb.sheet_id}, [206, 219], "8X M3 X 0.5 - 6H X 3.5 DP\n(Ø2.5 TAP DRILL)", cap=1.85, align="left"),
+            note({"sheet": sb.sheet_id}, [205, 196], "PAD 1: 4X ON 42.0 x 42.0 PATTERN\nPAD 2: 4X ON 24.0 x 42.0 PATTERN\n2.0 MIN SOLID WALL TO COOLANT", cap=1.85, align="left"),
         ],
         "notes",
     )
@@ -1636,22 +1639,16 @@ def build_sheet3() -> None:
             1.85,
         ),
         (
-            {"edge": {"view": Top, "edge": [47.25, 21, 19.5]}},
-            [87, -4],
-            "8X M3 X 0.5 - 6H X 3.5 DP\n(Ø2.5 TAP DRILL)\nPAD 1: 4X ON 42.0 x 42.0 PATTERN\nPAD 2: 4X ON 24.0 x 42.0 PATTERN\n2.0 MIN SOLID WALL TO COOLANT",
-            1.85,
-        ),
-        (
             {"edge": {"view": Top, "edge": [-26, 25.4, 19.5]}},
             [-19.5, 0],
             "PAD 1: 52.0 x 52.0, 4X R3.0\nCENTER X = -26.0, Y = 0.0",
-            1.8,
+            1.65,
         ),
         (
             {"edge": {"view": Top, "edge": [34, 25.4, 19.5]}},
             [25.5, 0],
             "PAD 2: 34.0 x 52.0\n4X R3.0\nCENTER X = +34.0",
-            1.75,
+            1.62,
         ),
     ]
     leader_cmds = []
@@ -1680,7 +1677,7 @@ def build_sheet3() -> None:
         }],
         "preview_export",
     )
-    finalize_sheet(sb, "CP-101-002")
+    finalize_sheet(sb, "CP-101-002_revB2")
     print(f"Sheet 3 preview: {preview}")
     print("IDs:", json.dumps(sb.ids, indent=2))
 

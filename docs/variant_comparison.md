@@ -93,12 +93,13 @@ Each variant folder under `exports/<variant>/` contains:
 - `<variant>_fluid.step`: `fluid_domain` alone (1 solid).
 - `<variant>_cht_full.step`: all 4 bodies in one shared coordinate frame (4 solids).
 
-The released Rev B V3 drawing package under `drawings/` contains:
+The released Rev B2 V3 drawing package under `drawings/` contains:
 
-- `CP-101-ASSY.scdwg`, `.pdf`, `.png`: assembly sheet, top view 0.75:1, Section A-A 1:1 at Y = -35.0, iso 0.6:1, balloons 1/2/3, BOM, and assembly notes.
-- `CP-101-001.scdwg`, `.pdf`, `.png`: coldplate base, top view 0.75:1, Section B-B 1:1 at Y = -35.0, Detail C 3:1, full dimensions, and GD&T.
-- `CP-101-002.scdwg`, `.pdf`, `.png`: coldplate lid, top view 0.75:1, Section D-D 1.5:1 at Y = +21.0, iso 0.5:1, plate-edge datums, pad GD&T, and manufacturing notes.
-- `coldplate_v3_drawing_package_revB.pdf`: combined 3-sheet vector PDF.
+- `CP-101-ASSY_revB2.scdwg`, `.pdf`, `.png`: assembly sheet, top view 0.75:1, Section A-A 1:1 at Y = -35.0, iso 0.6:1, balloons 1/2/3, BOM, and assembly notes.
+- `CP-101-001_revB2.scdwg`, `.pdf`, `.png`: coldplate base, top view 0.75:1, Section B-B 1:1 at Y = -35.0, circular Detail C callout and 3:1 detail, full dimensions, and GD&T.
+- `CP-101-002_revB2.scdwg`, `.pdf`, `.png`: coldplate lid, top view 0.75:1, Section D-D 1.5:1 at Y = +21.0, iso 0.5:1, plate-edge datums, pad GD&T, and manufacturing notes.
+- `coldplate_v3_drawing_package_revB2.pdf`: combined 3-sheet vector PDF.
+- `drawings/archive/revB/`: prior Rev B drawing sheets and combined PDF.
 
 Each native `.scdwg` references `variants/coldplate_v3_pinfin.sc` through a relative source path.
 

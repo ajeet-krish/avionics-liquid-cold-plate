@@ -1,9 +1,11 @@
 # Compact Spacecraft Avionics Liquid Cold Plate
 
-A parametric, four-body liquid cold plate assembly modeled in SolidCraft for spacecraft avionics and humanoid compute thermal management. The plate uses an opposite-corner Z-flow architecture with an O-ring sealed lid, raised electronics thermal pads, Y-edge mounting lugs, and three interchangeable internal cores for Conjugate Heat Transfer (CHT) CFD and launch modal FEA comparison.
+A parametric, four-body liquid cold plate assembly modeled in SolidCraft for spacecraft avionics and humanoid compute thermal management. The plate uses an opposite-corner Z-flow architecture with an O-ring sealed lid, raised electronics thermal pads, Y-edge mounting lugs, and three interchangeable internal cores for Conjugate Heat Transfer (CHT) CFD and launch modal FEA comparison. Revision B locks the 3D geometry; Revision B2 is the released drafting cleanup of the three-sheet ASME Y14.5-2018 A3 drawing package.
 
 <p align="center">
   <img src="https://img.shields.io/badge/SolidCraft-Parametric_CAD-2F6F8F?style=flat-square" />
+  <img src="https://img.shields.io/badge/ASME_Y14.5-2018-1F883D?style=flat-square" />
+  <img src="https://img.shields.io/badge/ISO_2768-mK_General_Tolerances-8250DF?style=flat-square" />
   <img src="https://img.shields.io/badge/STEP-3_Exports-555555?style=flat-square" />
   <img src="https://img.shields.io/badge/CHT_CFD-Fluid_Domain-18A6B8?style=flat-square" />
   <img src="https://img.shields.io/badge/Modal_FEA-Study_Ready-6C757D?style=flat-square" />
@@ -11,11 +13,17 @@ A parametric, four-body liquid cold plate assembly modeled in SolidCraft for spa
 
 ---
 
-## Demo
+## Visual Overview
 
-<img src="screenshots/coldplate_v1_serpentine/coldplate_v1_serpentine_iso_assembled.png" alt="Assembled avionics liquid cold plate with raised thermal pads, mounting lugs, port bosses, and M4 hole pattern" width="100%"/>
+### Assembled Assembly
 
-<p align="center"><em>Assembled cold plate: 160 x 120 mm envelope, dual thermal pads, four Y-edge lugs, and opposite-corner Z-flow ports</em></p>
+<p align="center">
+  <img src="screenshots/coldplate_v1_serpentine/coldplate_v1_serpentine_iso_assembled.png" alt="Assembled avionics liquid cold plate with raised thermal pads, mounting lugs, port bosses, and M4 hole pattern" width="100%"/>
+  <br/>
+  <em>Assembled cold plate: 160 x 120 mm envelope, dual thermal pads, four Y-edge lugs, and opposite-corner Z-flow ports. The three `iso_assembled` screenshots are byte-identical across variants.</em>
+</p>
+
+### Internal Core Comparison
 
 <table>
   <tr>
@@ -32,12 +40,102 @@ A parametric, four-body liquid cold plate assembly modeled in SolidCraft for spa
     <td width="33%" align="center">
       <img src="screenshots/coldplate_v3_pinfin/coldplate_v3_pinfin_open_top_iso.png" alt="V3 pin-fin core with lid removed" width="100%"/>
       <br/>
-      <em>V3 Pin-Fin: 98 staggered pins</em>
+      <em>V3 Pin-Fin: 98 staggered pins, 11 mm headers</em>
     </td>
   </tr>
 </table>
 
-<p align="center"><em>Open-top comparison: identical outer envelope and O-ring gland, three internal core architectures</em></p>
+### Fluid Domains
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <img src="screenshots/coldplate_v1_serpentine/coldplate_v1_serpentine_fluid_domain_iso.png" alt="V1 serpentine fluid domain" width="100%"/>
+      <br/>
+      <em>V1 Serpentine Fluid Domain</em>
+    </td>
+    <td width="33%" align="center">
+      <img src="screenshots/coldplate_v2_parallel/coldplate_v2_parallel_fluid_domain_iso.png" alt="V2 parallel fluid domain" width="100%"/>
+      <br/>
+      <em>V2 Parallel Fluid Domain</em>
+    </td>
+    <td width="33%" align="center">
+      <img src="screenshots/coldplate_v3_pinfin/coldplate_v3_pinfin_fluid_domain_iso.png" alt="V3 pin-fin fluid domain" width="100%"/>
+      <br/>
+      <em>V3 Pin-Fin Fluid Domain</em>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><em>Isolated coolant volumes: inlet and outlet stalks, core cutouts, and no O-ring leakage volume</em></p>
+
+### Section Views at Y = -35 mm
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <img src="screenshots/coldplate_v1_serpentine/coldplate_v1_serpentine_section_xz.png" alt="V1 serpentine XZ section through inlet bore" width="100%"/>
+      <br/>
+      <em>V1 Serpentine Section</em>
+    </td>
+    <td width="33%" align="center">
+      <img src="screenshots/coldplate_v2_parallel/coldplate_v2_parallel_section_xz.png" alt="V2 parallel XZ section through inlet bore" width="100%"/>
+      <br/>
+      <em>V2 Parallel Section</em>
+    </td>
+    <td width="33%" align="center">
+      <img src="screenshots/coldplate_v3_pinfin/coldplate_v3_pinfin_section_xz.png" alt="V3 pin-fin XZ section through inlet bore" width="100%"/>
+      <br/>
+      <em>V3 Pin-Fin Section</em>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><em>Shared inlet bore, O-ring gland cross-sections, the Z = 14.0 mating plane, and variant-dependent core sections</em></p>
+
+### Rev B2 Drawing Package Previews
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="drawings/CP-101-ASSY_revB2.png" alt="Sheet 1 CP-101-ASSY Rev B2 assembly drawing" width="100%"/>
+      <br/>
+      <em>Sheet 1, CP-101-ASSY: assembly, Section A-A, and BOM</em>
+    </td>
+    <td width="50%" align="center">
+      <img src="drawings/CP-101-001_revB2.png" alt="Sheet 2 CP-101-001 Rev B2 coldplate base drawing" width="100%"/>
+      <br/>
+      <em>Sheet 2, CP-101-001: coldplate base, Section B-B, and Detail C</em>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="drawings/CP-101-002_revB2.png" alt="Sheet 3 CP-101-002 Rev B2 coldplate lid drawing" width="100%"/>
+  <br/>
+  <em>Sheet 3, CP-101-002: coldplate lid, Section D-D, and pad GD&T</em>
+</p>
+
+<p align="center"><em>Rev B2 ASME Y14.5-2018 A3 drawing package. Document status FOR MFG; revision Rev B2; combined vector PDF at <code>drawings/coldplate_v3_drawing_package_revB2.pdf</code>.</em></p>
+
+---
+
+## Contents
+
+1. [Project Summary](#project-summary)
+2. [Product Breakdown](#product-breakdown)
+3. [Drawing Package (Rev B2)](#drawing-package-rev-b2)
+4. [CAD Build Breakdown](#cad-build-breakdown)
+5. [Variant Breakdown](#variant-breakdown)
+6. [Bill of Materials](#bill-of-materials)
+7. [Design and Manufacturing Notes](#design-and-manufacturing-notes)
+8. [Screenshot Definitions](#screenshot-definitions)
+9. [Verification and Study Hand-Off](#verification-and-study-hand-off)
+10. [Tech Stack](#tech-stack)
+11. [Project Structure](#project-structure)
+12. [Reproducing the Build](#reproducing-the-build)
+13. [Documentation](#documentation)
+14. [References](#references)
 
 ---
 
@@ -49,7 +147,7 @@ Coolant enters through a Ø6 mm bore in the -X port boss at Y = -35 mm, Z = 7.25
 
 The assembly is fully parametric. The 31 specified driving dimensions plus derived helpers are named parameters in SolidCraft, and the checked-in command scripts can rebuild the master and all three variants. Each variant contains exactly four solid bodies: `coldplate_base`, `coldplate_lid`, `oring_seal`, and a conformal `fluid_domain`. The fluid body is built by subtracting the finished base from the cavity and port-stalk union, so it matches the active core exactly and excludes the O-ring groove.
 
-This project is a Revision B 3D CAD, verification, and drawing package. The 3D geometry is locked and released for CHT CFD meshing from the fluid STEP files and modal FEA from the full assembly STEP files. The V3 pin-fin assembly, base, and lid are documented in a 3-sheet ASME Y14.5-2018 A3 drawing package under `drawings/`.
+This project is a Revision B 3D CAD, verification, and drawing package. The 3D geometry is locked and released for CHT CFD meshing from the fluid STEP files and modal FEA from the full assembly STEP files. The V3 pin-fin assembly, base, and lid are documented in a 3-sheet ASME Y14.5-2018 A3 drawing package under `drawings/`. Revision B2 is the released drafting cleanup of that package: the 3D CAD geometry is unchanged, while the three sheets carry `FOR MFG` status and `Rev B2` in the title block.
 
 ---
 
@@ -79,6 +177,38 @@ This project is a Revision B 3D CAD, verification, and drawing package. The 3D g
 | Base M4 holes | 12 places at X = +/-72, Y = +/-52 and Y = 0, Ø3.3 x 9.0 mm blind |
 | O-ring gland | 2.4 mm wide x 1.35 mm deep, 0.30 mm radial clearance per side, R0.4 root fillets |
 | Overall bbox | 196.0 x 152.0 x 19.5 mm |
+
+---
+
+## Drawing Package (Rev B2)
+
+Three standalone ISO A3 landscape sheets follow ASME Y14.5-2018, ISO 2768-mK, and third-angle projection. The Rev B2 release sets Document status to `FOR MFG` and Revision to `Rev B2`, matching the unsigned `Approved by: N/A` title block. Each sheet is saved as a native SolidCraft `.scdwg` that references `variants/coldplate_v3_pinfin.sc`, together with a vector PDF and a 300 DPI PNG. The combined package PDF is `drawings/coldplate_v3_drawing_package_revB2.pdf`. The prior Rev B outputs are retained under `drawings/archive/revB/`.
+
+| Sheet | Drawing | Title | Sheet Contents |
+|---|---|---|---|
+| 1/3 | `CP-101-ASSY` | AVIONICS COLD PLATE ASSY | Top view 0.75:1, Section A-A 1:1 at Y = -35.0, iso 0.6:1, balloons 1/2/3, BOM, assembly notes |
+| 2/3 | `CP-101-001` | COLDPLATE BASE | Top view 0.75:1, Section B-B 1:1 at Y = -35.0, circular Detail C callout and 3:1 detail, full dimensions and GD&T |
+| 3/3 | `CP-101-002` | COLDPLATE LID | Top view 0.75:1, Section D-D 1.5:1 at Y = +21.0, iso 0.5:1, plate-edge datums, pad GD&T, manufacturing notes |
+
+Files per sheet: `drawings/<ID>_revB2.scdwg`, `drawings/<ID>_revB2.pdf`, `drawings/<ID>_revB2.png`. Build and export all three with `python3 scripts/drawings/build_drawings.py --sheet all`.
+
+### Rev B2 Drafting Cleanup
+
+- All sheets: Document status changed from `RELEASED` to `FOR MFG`; Revision set to `Rev B2`. Sheets 2 and 3 carry the general note `ALL PATTERN DIMENSIONS CONTROLLING TRUE POSITION FEATURES ARE BASIC PER ASME Y14.5-2018.`
+- Sheet 1 (`CP-101-ASSY`): separated the left `35.0` from `152.0` and the right `35.0` from `120.0`; moved Section A-A `8.0` clear of `Ø6.00` and lowered the assembly notes; replaced the pad-edge center leaders with center marks at (-26.0, 0.0) and (+34.0, 0.0); updated Assembly Note 7 to read: `KEEP O-RING SEALING LAND CLEAN AND DRY. BOLTED PIN-TO-LID CONTACT IS DRY METAL-TO-METAL (OPTIONAL DIE-CUT FOIL SHIM ON PIN TIPS ONLY; DO NOT APPLY THERMAL GREASE TO WETTED SURFACES OR SEALING LAND).`
+- Sheet 2 (`CP-101-001`): consolidated duplicate hole callouts into a single top-right lug callout `2X Ø5.5 THRU (REMAINING 2 LUGS, 4X TOTAL ON [128.0] x [136.0] BASIC PATTERN, R8.0 TIPS, R2.0 ROOT BLENDS)` with `Position Ø0.25 (M) | A | B | C` and a single top-right M4 callout `12X M4 X 0.7 - 6H X 9.0 DP (Ø3.3 TAP DRILL) ON [144.0] x [104.0] BASIC PATTERN, [36.0] PITCH` with `Position Ø0.20 (M) | A | B | C`, removing the duplicate `4X Ø5.5 THRU ON 128.0 x 136.0` and `12X Ø3.3 TAP` callouts. Datum B remains `Perpendicularity Ø0.05 | A` and Datum C is `Position Ø0.05 | A | B` (not `| A | C`). Added a labeled circular `DETAIL C` callout boundary around the left inlet wall and O-ring gland on Section B-B, pulled `Ø12.00` left into clear whitespace, and rerouted the `98X Profile 0.05 | A` leader to the rightmost pin at X = +48.0.
+- Sheet 3 (`CP-101-002`): removed the over-constraining `1.5` height dimension; `4.0` and `5.5` are dimensioned from Datum A. Consolidated `8X Ø2.5 TAP DRILL` and `8X M3 X 0.5 - 6H X 3.5 DP` into one callout with `Position Ø0.15 (M) | A | B | C` stacked beneath it. Datums B and C remain the -X and -Y plate edges with Perpendicularity `0.05 | A`, so they do not conflict with `12X Ø4.5 THRU` and the clearance hole count remains 12X. PAD 1 and PAD 2 notes and the Flatness `0.015` / Parallelism `0.025 | A` frames were visually verified as unclipped and attached via leaders.
+
+### Drawing Package Files
+
+| Drawing | Native File | Vector PDF | 300 DPI PNG |
+|---|---|---|---|
+| Sheet 1, `CP-101-ASSY` | `drawings/CP-101-ASSY_revB2.scdwg` | `drawings/CP-101-ASSY_revB2.pdf` | `drawings/CP-101-ASSY_revB2.png` |
+| Sheet 2, `CP-101-001` | `drawings/CP-101-001_revB2.scdwg` | `drawings/CP-101-001_revB2.pdf` | `drawings/CP-101-001_revB2.png` |
+| Sheet 3, `CP-101-002` | `drawings/CP-101-002_revB2.scdwg` | `drawings/CP-101-002_revB2.pdf` | `drawings/CP-101-002_revB2.png` |
+| Combined package | n/a | `drawings/coldplate_v3_drawing_package_revB2.pdf` | n/a |
+
+Each sheet was checked with `solidcraft-cli check`; only intentional dimension text overrides are reported. Each `.scdwg` was reopened and re-exported to confirm the relative link to `variants/coldplate_v3_pinfin.sc` resolves. All three 300 DPI PNGs were visually inspected before merging the vector PDFs in sheet order.
 
 ---
 
@@ -128,7 +258,7 @@ For each variant, only the cavity core and `fluid_domain` were changed:
 | `scripts/variant_v1_01_core.json` | Serpentine baffles |
 | `scripts/variant_v2_01_core.json` | Parallel fins, generated by `scripts/generate_core_scripts.py` |
 | `scripts/variant_v3_01_core.json` | 98 pin fins, generated by `scripts/generate_core_scripts.py` |
-| `scripts/drawings/build_drawings.py` | Builds the 3-sheet Rev B drawing package, native `.scdwg` files, vector PDFs, and 300 DPI PNGs |
+| `scripts/drawings/build_drawings.py` | Builds and exports the 3-sheet Rev B2 drawing package, native `.scdwg` files, vector PDFs, 300 DPI PNGs, and combined package PDF |
 | `scripts/build_fluid_domain.json` | Shared conformal fluid body build |
 | `scripts/rebuild_all.sh` | Headless rebuild of master and all variants |
 | `scripts/check_build_metrics.py` | Volume, closed-solid, timeline, and bounding-box checks |
@@ -154,108 +284,6 @@ Running `scripts/rebuild_all.sh` rebuilds every model from scratch and prints `R
 | Overall bbox X x Y x Z (mm) | 196.0 x 152.0 x 19.5 | 196.0 x 152.0 x 19.5 | 196.0 x 152.0 x 19.5 |
 
 Dry assembly mass uses 2700 kg/m³ for 6061-T6 aluminum and 1300 kg/m³ for the EPDM/Viton O-ring. Wetted area is the measured `fluid_domain` surface area minus the two circular port end caps at X = +/-98.
-
----
-
-## Screenshot Gallery
-
-### Fluid Domains
-
-<table>
-  <tr>
-    <td width="33%" align="center">
-      <img src="screenshots/coldplate_v1_serpentine/coldplate_v1_serpentine_fluid_domain_iso.png" alt="V1 serpentine fluid domain" width="100%"/>
-      <br/>
-      <em>V1 Serpentine Fluid Domain</em>
-    </td>
-    <td width="33%" align="center">
-      <img src="screenshots/coldplate_v2_parallel/coldplate_v2_parallel_fluid_domain_iso.png" alt="V2 parallel fluid domain" width="100%"/>
-      <br/>
-      <em>V2 Parallel Fluid Domain</em>
-    </td>
-    <td width="33%" align="center">
-      <img src="screenshots/coldplate_v3_pinfin/coldplate_v3_pinfin_fluid_domain_iso.png" alt="V3 pin-fin fluid domain" width="100%"/>
-      <br/>
-      <em>V3 Pin-Fin Fluid Domain</em>
-    </td>
-  </tr>
-</table>
-
-<p align="center"><em>Isolated coolant volumes: inlet and outlet stalks, core cutouts, and no O-ring leakage volume</em></p>
-
-### Section Views at Y = -35 mm
-
-<table>
-  <tr>
-    <td width="33%" align="center">
-      <img src="screenshots/coldplate_v1_serpentine/coldplate_v1_serpentine_section_xz.png" alt="V1 serpentine XZ section through inlet bore" width="100%"/>
-      <br/>
-      <em>V1 Serpentine Section</em>
-    </td>
-    <td width="33%" align="center">
-      <img src="screenshots/coldplate_v2_parallel/coldplate_v2_parallel_section_xz.png" alt="V2 parallel XZ section through inlet bore" width="100%"/>
-      <br/>
-      <em>V2 Parallel Section</em>
-    </td>
-    <td width="33%" align="center">
-      <img src="screenshots/coldplate_v3_pinfin/coldplate_v3_pinfin_section_xz.png" alt="V3 pin-fin XZ section through inlet bore" width="100%"/>
-      <br/>
-      <em>V3 Pin-Fin Section</em>
-    </td>
-  </tr>
-</table>
-
-<p align="center"><em>Shared inlet bore, O-ring gland cross-sections, Z = 14.0 mating plane, and variant-dependent core sections</em></p>
-
-### Detail Views
-
-| Open Top, V1 Serpentine | Open Top, V2 Parallel | Open Top, V3 Pin-Fin |
-|---|---|---|
-| ![V1 open top](screenshots/coldplate_v1_serpentine/coldplate_v1_serpentine_open_top_iso.png) | ![V2 open top](screenshots/coldplate_v2_parallel/coldplate_v2_parallel_open_top_iso.png) | ![V3 open top](screenshots/coldplate_v3_pinfin/coldplate_v3_pinfin_open_top_iso.png) |
-| *7-pass serpentine channel and O-ring gland* | *12 straight channels with open headers* | *98-pin staggered array with 11 mm headers* |
-
-| Assembled Envelope | V1 Fluid Domain |
-|---|---|
-| ![Assembled cold plate](screenshots/coldplate_v1_serpentine/coldplate_v1_serpentine_iso_assembled.png) | ![V1 fluid domain](screenshots/coldplate_v1_serpentine/coldplate_v1_serpentine_fluid_domain_iso.png) |
-| *Identical external envelope across all variants* | *Conformal coolant volume with port stalks* |
-
-The three assembled screenshots are byte-identical, confirming that the outer envelope, materials, visibility, and camera are identical across V1, V2, and V3.
-
----
-
-## Drawing Package (Rev B)
-
-Three standalone ISO A3 landscape sheets follow ASME Y14.5-2018, ISO 2768-mK, and third-angle projection. Each sheet is saved as a native SolidCraft `.scdwg` that references `variants/coldplate_v3_pinfin.sc`, together with a vector PDF and a 300 DPI PNG. The combined package PDF is `drawings/coldplate_v3_drawing_package_revB.pdf`.
-
-| Sheet | Drawing | Title | Contents |
-|---|---|---|---|
-| 1/3 | `CP-101-ASSY` | AVIONICS COLD PLATE ASSY | Top view 0.75:1, Section A-A 1:1 at Y = -35.0, iso 0.6:1, balloons 1/2/3, BOM, assembly notes |
-| 2/3 | `CP-101-001` | COLDPLATE BASE | Top view 0.75:1, Section B-B 1:1 at Y = -35.0, Detail C 3:1, full dimensions and GD&T |
-| 3/3 | `CP-101-002` | COLDPLATE LID | Top view 0.75:1, Section D-D 1.5:1 at Y = +21.0, iso 0.5:1, plate-edge datums and pad GD&T |
-
-Files per sheet: `drawings/<ID>.scdwg`, `drawings/<ID>.pdf`, `drawings/<ID>.png`. Build and export all three with `python3 scripts/drawings/build_drawings.py --sheet all`.
-
-<table>
-  <tr>
-    <td width="33%" align="center">
-      <img src="drawings/CP-101-ASSY.png" alt="Sheet 1 assembly drawing CP-101-ASSY" width="100%"/>
-      <br/>
-      <em>Sheet 1: CP-101-ASSY assembly</em>
-    </td>
-    <td width="33%" align="center">
-      <img src="drawings/CP-101-001.png" alt="Sheet 2 base drawing CP-101-001" width="100%"/>
-      <br/>
-      <em>Sheet 2: CP-101-001 coldplate base</em>
-    </td>
-    <td width="33%" align="center">
-      <img src="drawings/CP-101-002.png" alt="Sheet 3 lid drawing CP-101-002" width="100%"/>
-      <br/>
-      <em>Sheet 3: CP-101-002 coldplate lid</em>
-    </td>
-  </tr>
-</table>
-
-<p align="center"><em>3-sheet Rev B drawing package previews (300 DPI PNG). The combined vector PDF contains all three A3 sheets.</em></p>
 
 ---
 
@@ -308,6 +336,19 @@ The lid is bolted to the base by 12 M4 screws torqued to 2.2 Nm in a cross-patte
 
 ---
 
+## Screenshot Definitions
+
+All matched screenshots are 1600 x 1200 PNG, captured with the same camera definitions for every variant.
+
+- `screenshots/<variant>/<variant>_iso_assembled.png`: external 3/4 view. `fluid_domain` hidden. Shows raised pads, 12 M4 clearance holes, 4 M5 lug holes, lugs, and both Z-flow bosses.
+- `screenshots/<variant>/<variant>_open_top_iso.png`: lid and fluid hidden. Shows the internal core and the O-ring seated in the gland.
+- `screenshots/<variant>/<variant>_section_xz.png`: XZ section at Y = -35 mm through the inlet bore, keeping the +Y side. Shows the port-to-cavity entry, O-ring gland cross-sections, and the Z = 14.0 mating plane.
+- `screenshots/<variant>/<variant>_fluid_domain_iso.png`: fluid body isolated. Shows inlet and outlet stalks, core cutouts, and absence of any O-ring leakage volume.
+
+The three assembled screenshots are byte-identical, confirming that the outer envelope, materials, visibility, and camera are identical across V1, V2, and V3.
+
+---
+
 ## Verification and Study Hand-Off
 
 ### Geometry Checks
@@ -322,7 +363,7 @@ The lid is bolted to the base by 12 M4 screws torqued to 2.2 Nm in a cross-patte
 | Core volume against analytic hand calculation | PASS, within 0.001 mm³ for all three cores |
 | Finishing chamfer scope | PASS, Z = 14 seam, hole rims, sealing land, and internal edges remain sharp |
 | Rev B rebuild check | PASS, `REBUILD CHECK: PASS`, 4 of 4 watertight solids per variant, one connected fluid body, 0 interferences across all 6 pairs, base plus fluid volume spread within 0.01 cm³ across variants |
-| Rev B drawing package | PASS, 3 standalone A3 sheets CP-101-ASSY, CP-101-001, CP-101-002; vector PDF and 300 DPI PNG per sheet plus combined PDF; `drawing.check` reports only intentional overridden dimensions |
+| Rev B2 drawing package | PASS, 3 standalone A3 sheets CP-101-ASSY, CP-101-001, CP-101-002; vector PDF and 300 DPI PNG per sheet plus combined PDF; `drawing.check` reports only intentional overridden dimensions |
 
 ### Study File Matrix
 
@@ -371,16 +412,28 @@ avionics-liquid-cold-plate/
 ├── docs/
 │   └── variant_comparison.md
 ├── drawings/
-│   ├── CP-101-ASSY.scdwg
-│   ├── CP-101-ASSY.pdf
-│   ├── CP-101-ASSY.png
-│   ├── CP-101-001.scdwg
-│   ├── CP-101-001.pdf
-│   ├── CP-101-001.png
-│   ├── CP-101-002.scdwg
-│   ├── CP-101-002.pdf
-│   ├── CP-101-002.png
-│   └── coldplate_v3_drawing_package_revB.pdf
+│   ├── CP-101-ASSY_revB2.scdwg
+│   ├── CP-101-ASSY_revB2.pdf
+│   ├── CP-101-ASSY_revB2.png
+│   ├── CP-101-001_revB2.scdwg
+│   ├── CP-101-001_revB2.pdf
+│   ├── CP-101-001_revB2.png
+│   ├── CP-101-002_revB2.scdwg
+│   ├── CP-101-002_revB2.pdf
+│   ├── CP-101-002_revB2.png
+│   ├── coldplate_v3_drawing_package_revB2.pdf
+│   └── archive/
+│       └── revB/
+│           ├── CP-101-ASSY.scdwg
+│           ├── CP-101-ASSY.pdf
+│           ├── CP-101-ASSY.png
+│           ├── CP-101-001.scdwg
+│           ├── CP-101-001.pdf
+│           ├── CP-101-001.png
+│           ├── CP-101-002.scdwg
+│           ├── CP-101-002.pdf
+│           ├── CP-101-002.png
+│           └── coldplate_v3_drawing_package_revB.pdf
 ├── exports/
 │   ├── coldplate_v1_serpentine/
 │   │   ├── coldplate_v1_serpentine_assembly.step
@@ -440,13 +493,13 @@ REBUILD CHECK: PASS
 
 The interactive designs remain untouched. Open `coldplate_master.sc` or a file under `variants/` directly in SolidCraft to inspect or modify the geometry.
 
-To rebuild and export the 3-sheet Rev B drawing package after the geometry build:
+To rebuild and export the 3-sheet Rev B2 drawing package after the geometry build:
 
 ```bash
 python3 scripts/drawings/build_drawings.py --sheet all
 ```
 
-This writes the three `.scdwg` files, vector PDFs, and 300 DPI PNGs under `drawings/`, runs `solidcraft-cli check` on each sheet, and assembles `drawings/coldplate_v3_drawing_package_revB.pdf`.
+This writes the three `_revB2.scdwg` files, vector PDFs, and 300 DPI PNGs under `drawings/`, runs `solidcraft-cli check` on each sheet, and assembles `drawings/coldplate_v3_drawing_package_revB2.pdf`.
 
 ---
 
@@ -456,9 +509,9 @@ This writes the three `.scdwg` files, vector PDFs, and 300 DPI PNGs under `drawi
 |---|---|
 | `docs/variant_comparison.md` | Full variant comparison, mass breakdown, verification evidence, modeling decisions |
 | `audit/verification.json` | Machine-readable Rev B body volumes, surface counts, topology summaries, and check status |
-| `drawings/` | Rev B 3-sheet ASME Y14.5-2018 A3 drawing package: native `.scdwg`, vector PDF, and 300 DPI PNG per sheet plus combined PDF |
+| `drawings/` | Released Rev B2 3-sheet ASME Y14.5-2018 A3 drawing package: native `.scdwg`, vector PDF, and 300 DPI PNG per sheet plus combined PDF, with prior Rev B drawings archived |
 | `AGENTS.md` | Quick commands, conventions, project map, and phase status |
-| `README.md` | Project overview, CAD build breakdown, product breakdown, screenshots, and study hand-off |
+| `README.md` | Primary technical report: visual overview, drawing package, CAD build breakdown, verification, and study hand-off |
 
 ---
 
@@ -468,3 +521,5 @@ This writes the three `.scdwg` files, vector PDFs, and 300 DPI PNGs under `drawi
 2. ASM International, *Aluminum 6061-T6 Properties and Heat Treatment*, ASM Handbook.
 3. Incropera, F.P. and DeWitt, D.P., *Fundamentals of Heat and Mass Transfer*, Wiley.
 4. SolidCraft documentation for parametric modeling, topology inspection, interference checking, and STEP export.
+
+---
