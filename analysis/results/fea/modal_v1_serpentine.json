@@ -1,0 +1,12 @@
+{
+  "variant": "v1_serpentine",
+  "nodes": 29013,
+  "elements_t10": 14500,
+  "dof": 87039,
+  "elapsed_ms": 19029.31675,
+  "bolt_tie_nodes": 495,
+  "oring_ties_top": 348,
+  "oring_ties_bottom": 348,
+  "frequencies_hz": [603.2886016, 1032.687248, 1266.12108, 1498.43997, 1796.317612, 2080.583172],
+  "f1_above_100hz": true
+}

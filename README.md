@@ -93,7 +93,7 @@ A parametric, four-body liquid cold plate assembly modeled in SolidCraft for spa
 
 <p align="center"><em>Shared inlet bore, O-ring gland cross-sections, the Z = 14.0 mating plane, and variant-dependent core sections</em></p>
 
-### Rev B2 Drawing Package Previews
+### Drawing Package Previews
 
 <table>
   <tr>
@@ -388,6 +388,22 @@ All STEP files keep the same coordinate system as the SolidCraft models. X is pl
 
 ---
 
+## CFD and FEA Study (AK-Vortex + CrucibleFEA)
+
+Revision B CAD geometry was analysed with extended AK-Vortex (3D LBM internal flow, time averaging, and steady conjugate heat transfer) and extended CrucibleFEA (lumped point masses, penalty ties, 3D T6 interface projection, modal and proof-pressure drivers). Full methods, tables, sanity checks, and limitations are in [`docs/cfd_fea_report.md`](docs/cfd_fea_report.md).
+
+Key results at 0.02, 0.04, 0.06 and 0.08 kg/s (dry bolted lid-to-core contact h = 2000 W/(m²·K)):
+- **v1_serpentine**: 0.02 kg/s: dP 1.85 kPa, TmaxPad1 51.8 °C, P_pump 0.035 W; 0.04 kg/s: dP 6.85 kPa, TmaxPad1 48.8 °C, P_pump 0.257 W; 0.06 kg/s: dP 14.99 kPa, TmaxPad1 47.8 °C, P_pump 0.844 W; 0.08 kg/s: dP 26.64 kPa, TmaxPad1 47.2 °C, P_pump 2.001 W
+- **v2_parallel**: 0.02 kg/s: dP 1.55 kPa, TmaxPad1 64.8 °C, P_pump 0.029 W; 0.04 kg/s: dP 5.91 kPa, TmaxPad1 59.9 °C, P_pump 0.222 W; 0.06 kg/s: dP 13.13 kPa, TmaxPad1 57.4 °C, P_pump 0.740 W; 0.08 kg/s: dP 23.26 kPa, TmaxPad1 55.5 °C, P_pump 1.747 W
+- **v3_pinfin**: 0.02 kg/s: dP 1.69 kPa, TmaxPad1 58.5 °C, P_pump 0.032 W; 0.04 kg/s: dP 6.53 kPa, TmaxPad1 53.4 °C, P_pump 0.245 W; 0.06 kg/s: dP 14.57 kPa, TmaxPad1 51.0 °C, P_pump 0.821 W; 0.08 kg/s: dP 25.87 kPa, TmaxPad1 49.8 °C, P_pump 1.943 W
+
+Launch modal FEA: first dry-assembly modes are v1_serpentine f1 = 603.3 Hz, v2_parallel f1 = 606.3 Hz, v3_pinfin f1 = 601.4 Hz; all variants exceed the 100 Hz launch stiffness target.
+Proof-pressure FEA (V3, 300/600 kPa): peak lid bowing 0.108/0.216 mm, peak pin-tip opening 0.269/0.538 mm, peak O-ring land opening 22.4/44.8 µm, peak gland fillet von Mises 34.9/69.8 MPa (FoS 3.95 at 600 kPa). Under the bolted-only constraint model the lid lifts from the pin tips at proof pressure and partially unloads O-ring compression.
+
+Plots: `analysis/plots/01_pareto_thermal_hydraulic.png` through `09_sanity_checks.png`. Raw results: `analysis/results/`. Reproducibility scripts: `analysis/scripts/`.
+
+---
+
 ## Tech Stack
 
 | Tool | Purpose |
@@ -396,7 +412,8 @@ All STEP files keep the same coordinate system as the SolidCraft models. X is pl
 | SolidCraft CLI | Headless scripted rebuild, metric verification, and matched screenshot rendering |
 | JSON command scripts | Reproducible feature history for master and all variants |
 | Markdown and JSON | Study documentation, comparison tables, and machine-readable audit summary |
-| Planned CHT CFD and FEA tools | External conjugate heat transfer and launch modal analysis using the exported STEP files |
+| AK-Vortex CFD | 3D LBM internal flow, time-averaged snapshots, and steady conjugate heat transfer |
+| CrucibleFEA | 3D T10 modal, tie/contact, and proof-pressure static FEA |
 
 ---
 
@@ -407,6 +424,11 @@ avionics-liquid-cold-plate/
 ├── AGENTS.md
 ├── README.md
 ├── coldplate_master.sc
+├── analysis/
+│   ├── cases/
+│   ├── scripts/
+│   ├── results/
+│   └── plots/
 ├── audit/
 │   └── verification.json
 ├── docs/

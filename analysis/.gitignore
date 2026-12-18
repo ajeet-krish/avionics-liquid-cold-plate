@@ -1,0 +1,3 @@
+work/
+results/cfd/**/*.bin
+results/fea/modes_*.csv

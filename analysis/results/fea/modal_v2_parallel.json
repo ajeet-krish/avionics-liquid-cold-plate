@@ -1,0 +1,12 @@
+{
+  "variant": "v2_parallel",
+  "nodes": 31945,
+  "elements_t10": 15863,
+  "dof": 95835,
+  "elapsed_ms": 21203.36658,
+  "bolt_tie_nodes": 493,
+  "oring_ties_top": 348,
+  "oring_ties_bottom": 348,
+  "frequencies_hz": [606.3378501, 1021.497192, 1270.104055, 1489.925866, 1775.264188, 2060.331198],
+  "f1_above_100hz": true
+}

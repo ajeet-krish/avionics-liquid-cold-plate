@@ -1,0 +1,80 @@
+{
+  "id": "cht_v3_pinfin_m080",
+  "grid": {
+    "nx": 196,
+    "ny": 152,
+    "nz": 39,
+    "lx": 0.196,
+    "ly": 0.152,
+    "lz": 0.0195
+  },
+  "stl": {
+    "base": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/stl/coldplate_base_v3_pinfin.stl",
+    "lid": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/stl/coldplate_lid_v3_pinfin.stl",
+    "fluid": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/stl/fluid_domain_v3_pinfin.stl"
+  },
+  "transform": {
+    "scale": 0.001,
+    "offset": [
+      0.098,
+      0.076,
+      0.0
+    ]
+  },
+  "flow": {
+    "snapshot": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/flow/v3_pinfin_m080/snapshot_avg_3d.bin",
+    "lbm_nx": 261,
+    "lbm_ny": 109,
+    "lbm_nz": 16,
+    "lbm_origin_m": [
+      -0.098,
+      -0.041,
+      0.003
+    ],
+    "lbm_spacing_m": 0.00075,
+    "lbm_spacing_xyz": [
+      0.0007509578544061303,
+      0.0007522935779816514,
+      0.0006875
+    ],
+    "mass_flow_kg_s": 0.08,
+    "rho": 1065.0,
+    "cp": 3320.0,
+    "mu": 0.0037,
+    "k_fluid": 0.405
+  },
+  "solid": {
+    "k_base": 167.0,
+    "k_lid": 167.0
+  },
+  "thermal": {
+    "t_inlet_c": 25.0,
+    "pad1": {
+      "x0": -0.052,
+      "x1": 0.0,
+      "y0": -0.026,
+      "y1": 0.026,
+      "power_w": 150.0
+    },
+    "pad2": {
+      "x0": 0.017,
+      "x1": 0.051,
+      "y0": -0.026,
+      "y1": 0.026,
+      "power_w": 50.0
+    },
+    "contact_sweep": [
+      "bonded",
+      "100000",
+      "10000",
+      "8000",
+      "2000",
+      "1000"
+    ]
+  },
+  "output": {
+    "out_dir": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/results/cfd/v3_pinfin_m080",
+    "save_field": true,
+    "tag": "v3_pinfin_m080"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "variant": "v3_pinfin",
+  "nodes": 39835,
+  "elements_t10": 19016,
+  "dof": 119505,
+  "bolt_tie_nodes": 541,
+  "wetted_faces": 5336,
+  "wetted_area_m2": 0.03400949764,
+  "contact_candidates": 1229,
+  "cases": [
+    {
+      "pressure_pa": 300000,
+      "fz_lid_neumann_n": 2592.622979,
+      "active_contacts": 0,
+      "opened_contacts": 754,
+      "active_set_iters": 1,
+      "max_lid_uz_m": 0.0001080747992,
+      "min_lid_uz_m": -1.052642224e-05,
+      "max_lid_bowing_m": 0.0001080747992,
+      "max_pin_opening_m": 0.0002672950759,
+      "max_land_opening_m": 0.0002672950759,
+      "max_oring_land_opening_m": 2.245637536e-05,
+      "mean_oring_land_opening_m": 9.481279075e-06,
+      "peak_fillet_vm_pa": 27566424.54,
+      "fillet_loc_m": [0.06826616183, -0.0007668142632, 0.0137625],
+      "peak_overall_vm_pa": 39946641.44,
+      "overall_loc_m": [0.003228054512, 0.04717658646, 0.017]
+    },
+    {
+      "pressure_pa": 600000,
+      "fz_lid_neumann_n": 5185.245958,
+      "active_contacts": 0,
+      "opened_contacts": 754,
+      "active_set_iters": 1,
+      "max_lid_uz_m": 0.0002161495984,
+      "min_lid_uz_m": -2.105284448e-05,
+      "max_lid_bowing_m": 0.0002161495984,
+      "max_pin_opening_m": 0.0005345901517,
+      "max_land_opening_m": 0.0005345901517,
+      "max_oring_land_opening_m": 4.491275072e-05,
+      "mean_oring_land_opening_m": 1.896255815e-05,
+      "peak_fillet_vm_pa": 55132849.08,
+      "fillet_loc_m": [0.06826616183, -0.0007668142632, 0.0137625],
+      "peak_overall_vm_pa": 79893282.88,
+      "overall_loc_m": [0.003228054512, 0.04717658646, 0.017]
+    }
+  ]
+}

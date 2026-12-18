@@ -1,0 +1,57 @@
+{
+  "variant": "v3_pinfin",
+  "mass_flow_kg_s": 0.06,
+  "snapshot": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/flow/v3_pinfin_m060/snapshot_avg_3d.bin",
+  "steps": 12000,
+  "grid": [
+    261,
+    109,
+    16
+  ],
+  "spacing_m": [
+    0.0007509578544061303,
+    0.0007522935779816514,
+    0.0006875
+  ],
+  "velocity_scale_m_per_lu": 24.3244486929209,
+  "u_inlet_phys_m_s": 1.9805184665744922,
+  "inlet_cells": 55,
+  "outlet_cells": 55,
+  "inlet_flux_lu_sum": 4.4781494140625,
+  "outlet_flux_lu_sum": 4.621650695800781,
+  "mass_balance_error_pct": 3.2044773068011447,
+  "mass_balance_rho_u_error_pct": -3.5696920187984205,
+  "p_inlet_lu": 0.022887926548719406,
+  "p_outlet_lu": -0.00022646540310233831,
+  "dp_lu": 0.023114391951821744,
+  "dp_pa": 14565.255016563113,
+  "dp_kpa": 14.565255016563112,
+  "core_plane_x_m": [
+    -0.049,
+    0.049
+  ],
+  "dp_core_lu": 6.933137774467468e-05,
+  "dp_core_pa": 43.6883306126193,
+  "dp_core_kpa": 0.0436883306126193,
+  "pumping_power_w": 0.8205777474120063,
+  "volume_flow_m3_s": 5.633802816901408e-05,
+  "Re_inlet": 3420.4089193002715,
+  "v_core_m_s": 0.006422120936324557,
+  "Re_core": 10.037514667221107,
+  "z_mid_m": 0.008843750000000001,
+  "headers": {
+    "inlet": {
+      "cells": 27389,
+      "volume_m3": 1.0637799412984638e-05,
+      "stagnation_fraction": 0.07667311694475884,
+      "recirculation_fraction": 0.2795282777757494
+    },
+    "outlet": {
+      "cells": 27389,
+      "volume_m3": 1.0637799412984638e-05,
+      "stagnation_fraction": 0.002081127459929169,
+      "recirculation_fraction": 0.8025484683632115
+    }
+  },
+  "header_superficial_velocity_m_s": 0.06245901127385153
+}

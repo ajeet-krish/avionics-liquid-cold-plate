@@ -1,0 +1,12 @@
+{
+  "variant": "v3_pinfin",
+  "nodes": 38079,
+  "elements_t10": 18006,
+  "dof": 114237,
+  "elapsed_ms": 26541.57829,
+  "bolt_tie_nodes": 495,
+  "oring_ties_top": 348,
+  "oring_ties_bottom": 348,
+  "frequencies_hz": [601.4153386, 1028.554605, 1256.096144, 1501.189797, 1795.257881, 2075.789139],
+  "f1_above_100hz": true
+}

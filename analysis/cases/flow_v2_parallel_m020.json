@@ -1,0 +1,76 @@
+{
+  "id": "v2_parallel_m020",
+  "name": "Cold Plate v2_parallel 0.02 kg/s",
+  "dimension": "D3",
+  "backend": "GpuLbm",
+  "grid": {
+    "nx": 261,
+    "ny": 109,
+    "nz": 16,
+    "lx": 0.196,
+    "ly": 0.082,
+    "lz": 0.011
+  },
+  "fluid": {
+    "reynolds": 1147.062652914561,
+    "mach": 0.05,
+    "gamma": 1.4,
+    "t_ref": 298.15,
+    "u_inflow": 0.08
+  },
+  "geometry": [
+    {
+      "id": "geo-fluid",
+      "name": "fluid_domain",
+      "visible": true,
+      "kind": {
+        "MeshFile": {
+          "path": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/stl/fluid_domain_v2_parallel.stl",
+          "format": "Stl",
+          "invert_mask": true,
+          "scale": 0.001,
+          "rotate_z_to_x": false,
+          "offset": [
+            0.098,
+            0.041,
+            -0.003
+          ]
+        }
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "bc-inlet",
+      "name": "Inlet",
+      "target_patch": "west",
+      "kind": {
+        "VelocityInlet": {
+          "velocity": [
+            0.08,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-outlet",
+      "name": "Outlet",
+      "target_patch": "east",
+      "kind": {
+        "PressureOutlet": {
+          "p_gauge": 0.0
+        }
+      }
+    }
+  ],
+  "wall_treatment": "NoSlip",
+  "inlet_profile": "Uniform",
+  "ref_length": 0.006,
+  "internal_flow": true,
+  "initial_rest": true,
+  "min_tau": 0.5002,
+  "omega_max": 1.999,
+  "trt": true
+}
