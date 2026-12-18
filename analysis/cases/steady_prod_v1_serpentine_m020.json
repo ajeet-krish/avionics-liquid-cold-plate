@@ -1,0 +1,29 @@
+{
+  "id": "steady_v1_serpentine_m020",
+  "grid": {
+    "nx": 196,
+    "ny": 82,
+    "nz": 11,
+    "lx": 0.196,
+    "ly": 0.082,
+    "lz": 0.011
+  },
+  "stl_path": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/stl/fluid_domain_v1_serpentine.stl",
+  "scale": 0.001,
+  "offset": [
+    0.098,
+    0.041,
+    -0.003
+  ],
+  "mass_flow_kg_s": 0.02,
+  "rho": 1065.0,
+  "mu": 0.0037,
+  "out_dir": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/steady/prod_v1_serpentine_m020",
+  "max_outer": 300,
+  "tol": 0.0001,
+  "alpha_u": 0.7,
+  "alpha_p": 0.3,
+  "init_plane": true,
+  "init_from": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/steady/v1_serpentine_m020/snapshot_avg_3d.bin",
+  "simplec": false
+}

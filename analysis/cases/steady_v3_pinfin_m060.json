@@ -1,0 +1,27 @@
+{
+  "id": "steady_v3_pinfin_m060",
+  "grid": {
+    "nx": 196,
+    "ny": 82,
+    "nz": 11,
+    "lx": 0.196,
+    "ly": 0.082,
+    "lz": 0.011
+  },
+  "stl_path": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/stl/fluid_domain_v3_pinfin.stl",
+  "scale": 0.001,
+  "offset": [
+    0.098,
+    0.041,
+    -0.003
+  ],
+  "mass_flow_kg_s": 0.06,
+  "rho": 1065.0,
+  "mu": 0.0037,
+  "out_dir": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/steady/v3_pinfin_m060",
+  "max_outer": 180,
+  "tol": 0.005,
+  "alpha_u": 0.7,
+  "alpha_p": 0.3,
+  "init_plane": true
+}

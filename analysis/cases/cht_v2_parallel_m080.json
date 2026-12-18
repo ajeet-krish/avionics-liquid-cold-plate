@@ -23,19 +23,19 @@
   },
   "flow": {
     "snapshot": "/Users/ajeet/Projects/CAD/avionics-liquid-cold-plate/analysis/work/flow/v2_parallel_m080/snapshot_avg_3d.bin",
-    "lbm_nx": 261,
-    "lbm_ny": 109,
-    "lbm_nz": 16,
+    "lbm_nx": 196,
+    "lbm_ny": 82,
+    "lbm_nz": 11,
     "lbm_origin_m": [
       -0.098,
       -0.041,
       0.003
     ],
-    "lbm_spacing_m": 0.00075,
+    "lbm_spacing_m": 0.001,
     "lbm_spacing_xyz": [
-      0.0007509578544061303,
-      0.0007522935779816514,
-      0.0006875
+      0.001,
+      0.001,
+      0.001
     ],
     "mass_flow_kg_s": 0.08,
     "rho": 1065.0,

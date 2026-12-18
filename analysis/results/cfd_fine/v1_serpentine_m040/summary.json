@@ -1,0 +1,49 @@
+[
+  {
+    "id": "cht_fine_v1_serpentine_m040",
+    "tag": "v1_serpentine_m040",
+    "grid": [
+      261,
+      203,
+      52
+    ],
+    "active_cells": 1705612,
+    "fluid_cells": 446810,
+    "base_cells": 856333,
+    "lid_cells": 402469,
+    "contact_area_m2": 0.009576984013740257,
+    "contact_conductance_w_m2k": 2000.0,
+    "bonded": false,
+    "pad1": {
+      "n_cells": 4838,
+      "area_m2": 0.002720376271634298,
+      "t_max_c": 45.24114990234375,
+      "t_min_c": 35.40685272216797,
+      "t_mean_c": 42.238358055673,
+      "delta_t_c": 9.834297180175781
+    },
+    "pad2": {
+      "n_cells": 3105,
+      "area_m2": 0.001745921521997622,
+      "t_max_c": 36.57489776611328,
+      "t_min_c": 31.04415512084961,
+      "t_mean_c": 35.06839881749545,
+      "delta_t_c": 5.530742645263672
+    },
+    "t_max_overall_c": 45.24114990234375,
+    "t_out_mass_c": 26.50061659088589,
+    "delta_t_fluid_c": 1.5006165908858904,
+    "q_in_w": 200.0,
+    "q_out_w": 199.28188728101549,
+    "energy_balance_error_pct": -0.3590563594922571,
+    "mass_flow_target_kg_s": 0.04,
+    "mass_flow_out_kg_s": 0.04000000080516486,
+    "mass_balance_error_pct": 2.0129121459933064e-6,
+    "peak_face_divergence_m3_s": 3.6592635588306166e-9,
+    "solver_iters": 483,
+    "solver_residual": 0.0004952131463777432,
+    "r_th_c_per_w": 0.10120574951171875,
+    "velocity_scale_m_s": 1.0088576594305492,
+    "mean_inlet_u_lu": 1.3392648654324668
+  }
+]

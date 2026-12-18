@@ -1,91 +1,115 @@
 # CFD and FEA Study Report: Compact Avionics Liquid Cold Plate
 
-Revision B locked CAD geometry; CHT CFD in AK-Vortex (extended) and structural/modal FEA in CrucibleFEA (extended).
+Revision B locked CAD geometry; second-pass steady hydraulic convergence, steady CHT, analytical audit, and modal/proof FEA in extended AK-Vortex and CrucibleFEA.
 
 ## 1. Scope and model configuration
 
-- **Coolant:** 50/50 water-glycol at 25 °C, rho = 1065 kg/m³, mu = 3.7 mPa·s, cp = 3320 J/(kg·K), k = 0.405 W/(m·K).
-- **Mass flow sweep:** 0.02, 0.04, 0.06, 0.08 kg/s at each of V1/V2/V3.
-- **Heat load:** 150 W uniform flux on Pad 1 (52 x 52 mm, area 0.002704 m²) and 50 W on Pad 2 (34 x 52 mm, area 0.001768 m²); all external surfaces adiabatic.
-- **Contact-conductance sweep:** Z = 14.0 mm lid-to-core interface (core tips plus perimeter land): bonded (continuous solid), 1e5, 1e4, 8e3 (foil shim anchor), 2e3 (dry metal-to-metal anchor), 1e3 W/(m²·K).
+- **Coolant:** 50/50 water-glycol at 25 °C, rho = 1065 kg/m³, mu = 3.7 mPa.s, cp = 3320 J/(kg.K), k = 0.405 W/(m.K).
+- **Mass flow sweep:** 0.02, 0.04, 0.06, 0.08 kg/s at each of V1/V2/V3; all 12 cases run natively with no field rescaling.
+- **Hydraulic model:** steady incompressible SIMPLE finite-volume solver on the voxel fluid grid 196 x 82 x 11 (1.0 mm cells, 88,356 fluid cells), laminar viscosity, fixed mass flow at the inlet, fixed pressure at the outlet.
+- **Heat load:** 150 W uniform flux on Pad 1 (52 x 52 mm, area 0.002704 m²) and 50 W on Pad 2 (34 x 52 mm, area 0.001768 m²); external surfaces adiabatic.
+- **Contact-conductance sweep:** Z = 14.0 mm lid-to-core interface (core tips plus perimeter land): bonded (continuous solid), 1e5, 1e4, 8e3 (foil shim), 2e3 (dry metal-to-metal), 1e3 W/(m².K).
+- **CHT grid:** 196 x 152 x 39 (1.0 mm x 1.0 mm x 0.5 mm) for the 72-case sweep; finer check grid 261 x 203 x 52 at 0.04 kg/s dry 2000 W/(m².K) for V1 and V3.
 - **Modal FEA:** V1/V2/V3 dry assembly (6061-T6 base+lid, EPDM O-ring), 1.0 kg lumped on Pad 1 top nodes and 0.5 kg on Pad 2 top nodes, 4x M5 lug hole surfaces fixed, lid tied to base at the 12 M4 bolt patches, O-ring bonded to gland floor and lid underside.
-- **Proof-pressure FEA:** V3 base+lid, internal gauge pressure 300 kPa and 600 kPa on wetted cavity, pin and port-bore walls, 12 M4 bolt patches tied, 4x M5 lugs fixed, unilateral Z contact check at Z = 14.0 mm (contact penetration tolerance 50 µm), locally refined T10 mesh around the R0.4 mm O-ring gland fillets.
+- **Proof-pressure FEA:** V3 base+lid, internal gauge pressure 300 kPa and 600 kPa on wetted cavity, pin and port-bore walls, 12 M4 bolt patches tied, 4x M5 lugs fixed, unilateral Z contact check at Z = 14.0 mm (50 µm penetration tolerance), locally refined T10 mesh around the R0.4 mm O-ring gland fillets.
 
 ## 2. Solver extensions
 
 ### AK-Vortex
-- Internal-flow boundary treatment: mass-flow consistent velocity inlet with free pressure, fixed-pressure pressure outlet; rest initialisation (`internal_flow`, `initial_rest`).
-- Two-relaxation-time (TRT) collision option (`trt`) with configurable minimum tau and omega cap, used to advance the physical-viscosity 3D LBM simulations near tau ~ 0.5004 to 0.5017.
-- Time-averaged snapshot export (`--avg-from`) for hydraulic post-processing and CHT coupling.
-- New steady conjugate-heat-transfer finite-volume module (`vortex cht`): voxelised base/lid/fluid masks, LBM velocity interpolation, divergence-free face-flux projection, upwind fluid advection, harmonic fluid-solid conduction, 6061-T6 solid conduction, Z = 14 contact conductance, pad heat flux, theta = T - T_inlet formulation, line-Gauss-Seidel preconditioned GMRES, energy and mass balance diagnostics.
+- **Steady hydraulic solver (`vortex steady`):** collocated finite-volume SIMPLE with Rhie-Chow face fluxes, symmetric Gauss-Seidel momentum solves, SSOR preconditioned CG pressure-correction solves, optional pseudo-time outer averaging (`avg_last`) for residual limit cycles, and optional restart from a prior snapshot.
+- **Steady CHT solver (`vortex cht`):** voxelised base/lid/fluid masks, velocity-field interpolation from the steady hydraulic grid, divergence-free face-flux projection, upwind fluid advection, harmonic fluid-solid conduction, 6061-T6 solid conduction, Z = 14 contact conductance, pad heat flux, and global energy/mass balance diagnostics.
+- **Legacy LBM internal-flow path** remains in the tree for method comparison; reported hydraulic and thermal fields use the steady solver.
 
 ### CrucibleFEA
-- Lumped point-mass support in the consistent mass matrix (`Mesh::point_masses`).
-- Penalty tie springs (`Mesh::springs`) and multi-node tie constraints (`Mesh::tie_constraints`), plus a new T6 boundary-face extraction and Gauss-Newton projection utility (`interface_3d.hpp`).
-- New `FEA_ColdPlate` driver for the cold-plate modal and proof-pressure load cases.
-- Unit tests added for point-mass frequency shift and tie-spring stiffening; full suite remains green.
+- Lumped point-mass support in the consistent mass matrix, penalty tie springs, multi-node tie constraints, and T6 interface projection.
+- New `FEA_ColdPlate` driver for modal and proof-pressure cases; computes global applied/reaction force equilibrium and writes top-lid triangulation for contour plots.
 
 ## 3. Hydraulic results
 
-| Variant | m_dot (kg/s) | Re inlet | Re core | dP (kPa) | Pumping power (W) | Mass balance error (%) |
-|---|---:|---:|---:|---:|---:|---:|
-| v1_serpentine | 0.02 | 1140 | 514.8 | 1.847 | 0.0347 | -1.67 |
-| v1_serpentine | 0.04 | 2280 | 1029.6 | 6.850 | 0.2573 | -2.47 |
-| v1_serpentine | 0.06 | 3420 | 1544.4 | 14.986 | 0.8443 | -3.08 |
-| v1_serpentine | 0.08 | 4561 | 2059.2 | 26.642 | 2.0013 | -3.08 |
-| v2_parallel | 0.02 | 1140 | 56.3 | 1.548 | 0.0291 | -7.18 |
-| v2_parallel | 0.04 | 2280 | 112.6 | 5.912 | 0.2220 | -7.69 |
-| v2_parallel | 0.06 | 3420 | 168.9 | 13.131 | 0.7398 | -7.74 |
-| v2_parallel | 0.08 | 4561 | 225.2 | 23.262 | 1.7474 | -7.75 |
-| v3_pinfin | 0.02 | 1140 | 3.3 | 1.692 | 0.0318 | 2.76 |
-| v3_pinfin | 0.04 | 2280 | 6.7 | 6.533 | 0.2454 | 3.01 |
-| v3_pinfin | 0.06 | 3420 | 10.0 | 14.565 | 0.8206 | 3.20 |
-| v3_pinfin | 0.08 | 4561 | 13.4 | 25.868 | 1.9431 | 3.28 |
+The 12 steady cases are run natively on the same grid. Reported core pressure drops are mass-weighted total-pressure losses between defined core sections: V1 pass 1 at x = -57.5 mm to pass 7 at x = +57.5 mm; V2 flow-weighted per-channel total pressure between x = -48.5 mm and x = +48.5 mm; V3 mass-weighted total pressure between x = -48.5 mm and x = +48.5 mm. `K_eff = dP_total / (0.5 rho v_port^2)` uses the 6 mm port velocity.
+
+| Variant | m_dot (kg/s) | Re inlet | Re core | dP total (kPa) | dP core total (Pa) | K_eff | Pumping power (W) | Inlet/outlet mass err (%) | Mid-core mass err (%) | rel dU |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| v1_serpentine | 0.02 | 1158 | 514.8 | 0.981 | 521.1 | 4.18 | 0.0184 | +0.315 | -0.001 | 2.09e-04 |
+| v1_serpentine | 0.04 | 2317 | 1029.6 | 3.072 | 1732.6 | 3.27 | 0.1154 | +0.159 | -0.002 | 3.09e-02 |
+| v1_serpentine | 0.06 | 3475 | 1544.4 | 6.222 | 3606.4 | 2.94 | 0.3506 | +0.106 | +0.007 | 5.60e-02 |
+| v1_serpentine | 0.08 | 4633 | 2059.2 | 10.371 | 6027.2 | 2.76 | 0.7791 | +0.080 | +0.002 | 1.16e-01 |
+| v2_parallel | 0.02 | 1158 | 56.3 | 0.727 | 46.2 | 3.09 | 0.0137 | +0.314 | -0.000 | 8.96e-05 |
+| v2_parallel | 0.04 | 2317 | 112.6 | 2.279 | 139.2 | 2.43 | 0.0856 | +0.158 | -0.000 | 9.76e-05 |
+| v2_parallel | 0.06 | 3475 | 168.9 | 4.622 | 268.7 | 2.19 | 0.2604 | +0.106 | -0.000 | 2.66e-03 |
+| v2_parallel | 0.08 | 4633 | 225.2 | 7.761 | 433.6 | 2.06 | 0.5830 | +0.079 | -0.001 | 4.04e-03 |
+| v3_pinfin | 0.02 | 1158 | 39.3 (24.0) | 0.725 | 52.1 | 3.09 | 0.0136 | +0.314 | +0.687 | 9.31e-05 |
+| v3_pinfin | 0.04 | 2317 | 78.6 (47.9) | 2.288 | 172.9 | 2.44 | 0.0859 | +0.158 | +0.817 | 9.76e-05 |
+| v3_pinfin | 0.06 | 3475 | 117.9 (71.9) | 4.672 | 353.6 | 2.21 | 0.2632 | +0.106 | +0.774 | 9.65e-05 |
+| v3_pinfin | 0.08 | 4633 | 157.2 (95.9) | 7.848 | 577.8 | 2.09 | 0.5895 | +0.079 | +0.738 | 9.92e-05 |
+
+Hydraulic gates: maximum inlet/outlet plane mass balance error is 0.315% and maximum mid-core plane mass balance error is 0.817%, both below 1.0% on all 12 cases. V1/V2 core pressure drops are strictly positive in every case. For V3 the core column lists pin-bank Re_d,max with Re_d,open in parentheses: 39.3 (24.0), 78.6 (47.9), 117.9 (71.9), and 157.2 (95.9).
+
+Convergence notes: V2 0.02/0.04 and V3 0.02/0.04/0.06/0.08 reached relative velocity change below 1e-4. V1 0.02 and V2 0.08 ran 300 outer iterations from a prior snapshot and reached momentum residual about 2e-5 and 8e-5 of the momentum scale. V1 0.04, 0.06, 0.08 and V2 0.06 exhibit a residual pseudo-time limit cycle (inlet-port Re 2317 to 4633 and serpentine U-turn unsteadiness); their reported fields are averages of the final 80 outer iterations, with final momentum residuals 2.5e-3, 3.5e-3, 8.6e-3 and 5.8e-5 respectively. Mass balance and integral pressure drops are stable; the limit-cycle behaviour is documented as a model limitation, not hidden.
 
 ### V2 parallel channel flow split
 
-| m_dot (kg/s) | Max deviation from 8.333% (ppt) | Max/min ratio | Std dev (ppt) | Channel percentages (ch 1..12) |
+Channel shares are percentages of the inlet mass flow (signed, +x = core flow direction); the sum column is a genuine mid-core mass balance check, not a renormalisation.
+
+| m_dot (kg/s) | Sum (% of m_dot) | Top-2 share (%) | Reverse channels | Channel percentages (ch 1..12) |
 |---:|---:|---:|---:|---|
-| 0.02 | 44.47 | -10.89 | 19.74 | 51.47, 52.80, 0.21, -4.85, -4.16, -2.73, -1.57, -0.12, 1.03, 2.04, 2.95, 2.91 |
-| 0.04 | 47.96 | -10.31 | 21.18 | 56.30, 54.40, 2.35, -5.46, -4.97, -3.62, -2.45, -1.05, -0.06, 0.98, 1.88, 1.71 |
-| 0.06 | 49.77 | -10.87 | 21.68 | 54.75, 58.11, 3.68, -5.35, -5.30, -4.09, -2.90, -1.59, -0.34, 0.55, 1.30, 1.18 |
-| 0.08 | 50.55 | -10.58 | 21.73 | 54.06, 58.88, 3.96, -5.24, -5.57, -4.42, -2.99, -1.56, -0.28, 0.60, 1.31, 1.23 |
+| 0.02 | 100.000 | 83.4 | 5 | 48.59, 54.05, 2.89, -2.33, -3.47, -3.00, -2.00, -0.74, 0.69, 1.98, 2.32, 1.02 |
+| 0.04 | 100.000 | 80.1 | 7 | 53.46, 59.10, 6.27, -0.44, -2.97, -2.66, -1.91, -0.91, 0.30, 1.09, -1.73, -9.61 |
+| 0.06 | 100.000 | 73.6 | 6 | 56.21, 61.47, 7.80, 2.43, -1.28, -2.41, -1.62, -0.52, 0.70, 1.38, -5.02, -19.13 |
+| 0.08 | 99.999 | 72.1 | 5 | 57.67, 63.24, 8.00, 2.92, 0.99, -0.53, -0.88, -0.36, 0.43, 0.55, -8.15, -23.87 |
+
+The steady calculation confirms that the V2 maldistribution is a genuine feature of the locked Z-type manifold, not an early-transient LBM artifact: the inlet jet aligned with channels 1 and 2 drives 103% to 121% of net flow through the first two channels, while 5 to 7 other channels carry steady reverse flow and close the header recirculation loop. The signed channel shares still sum to 100.0% of the inlet flow within 0.001%. Uniform-flow manifold redesign or flow balancing is required if V2 is to be considered for thermal service; no CAD change was made in this study.
 
 ### Recirculation and stagnation zones
 
-- **m_dot = 0.02 kg/s**: V1 U-turn windows (n=6): stagnation fraction 5.6%, backflow/recirculation fraction 13.1%. V3 headers: inlet stagnation 11.4%, inlet recirculation 23.5%, outlet stagnation 0.9%, outlet recirculation 84.4%.
-- **m_dot = 0.04 kg/s**: V1 U-turn windows (n=6): stagnation fraction 4.2%, backflow/recirculation fraction 13.2%. V3 headers: inlet stagnation 10.0%, inlet recirculation 26.2%, outlet stagnation 0.3%, outlet recirculation 80.7%.
-- **m_dot = 0.06 kg/s**: V1 U-turn windows (n=6): stagnation fraction 3.6%, backflow/recirculation fraction 13.3%. V3 headers: inlet stagnation 7.7%, inlet recirculation 28.0%, outlet stagnation 0.2%, outlet recirculation 80.3%.
-- **m_dot = 0.08 kg/s**: V1 U-turn windows (n=6): stagnation fraction 3.6%, backflow/recirculation fraction 13.3%. V3 headers: inlet stagnation 7.7%, inlet recirculation 28.2%, outlet stagnation 0.2%, outlet recirculation 80.7%.
+| m_dot (kg/s) | V1 U-turn stagnation (%) | V1 U-turn recirculation (%) | V3 inlet stagnation (%) | V3 inlet recirculation (%) | V3 outlet stagnation (%) | V3 outlet recirculation (%) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.02 | 1.4 | 14.0 | 21.9 | 56.9 | 0.0 | 77.6 |
+| 0.04 | 0.9 | 14.3 | 4.9 | 67.9 | 0.0 | 69.4 |
+| 0.06 | 1.4 | 13.9 | 2.5 | 69.3 | 0.0 | 66.4 |
+| 0.08 | 0.8 | 13.6 | 1.9 | 69.6 | 0.0 | 65.2 |
 
 ## 4. Thermal results (CHT)
 
-Baseline listed as dry bolted contact h = 2000 W/(m²·K); bonded upper bound in parentheses.
+All 72 sweep cases (12 flows x 6 contact levels) were solved on the steady hydraulic fields. Baseline is dry bolted contact h = 2000 W/(m².K); bonded upper bound in parentheses.
 
-| Variant | m_dot | Tmax Pad1 dry/bonded (°C) | Tmax Pad2 dry/bonded (°C) | dT Pad1 dry (°C) | dT Pad2 dry (°C) | R_th dry/bonded (°C/W) | Coolant dT (°C) | Energy balance error dry (%) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| v1_serpentine | 0.02 | 51.77 / 42.59 | 41.67 / 35.48 | 11.57 | 7.13 | 0.1338 / 0.0879 | 3.00 | -0.37 |
-| v1_serpentine | 0.04 | 48.83 / 40.70 | 38.98 / 33.78 | 10.62 | 6.17 | 0.1192 / 0.0785 | 1.50 | -0.40 |
-| v1_serpentine | 0.06 | 47.75 / 40.02 | 38.05 / 33.21 | 10.32 | 5.81 | 0.1138 / 0.0751 | 1.00 | -0.41 |
-| v1_serpentine | 0.08 | 47.21 / 39.68 | 37.55 / 32.90 | 10.13 | 5.61 | 0.1110 / 0.0734 | 0.75 | -0.35 |
-| v2_parallel | 0.02 | 64.80 / 51.96 | 52.77 / 44.54 | 17.53 | 12.66 | 0.1990 / 0.1348 | 3.00 | -0.22 |
-| v2_parallel | 0.04 | 59.92 / 47.48 | 48.31 / 40.39 | 16.40 | 11.57 | 0.1746 / 0.1124 | 1.50 | -0.15 |
-| v2_parallel | 0.06 | 57.40 / 45.28 | 45.96 / 38.20 | 15.34 | 10.64 | 0.1620 / 0.1014 | 1.00 | -0.28 |
-| v2_parallel | 0.08 | 55.52 / 43.61 | 44.41 / 36.73 | 14.68 | 9.89 | 0.1526 / 0.0931 | 0.75 | -0.33 |
-| v3_pinfin | 0.02 | 58.45 / 46.21 | 47.01 / 37.56 | 15.38 | 8.41 | 0.1673 / 0.1060 | 3.00 | -0.25 |
-| v3_pinfin | 0.04 | 53.35 / 43.16 | 42.23 / 34.92 | 13.41 | 7.41 | 0.1418 / 0.0908 | 1.50 | -0.24 |
-| v3_pinfin | 0.06 | 50.99 / 41.76 | 40.19 / 33.88 | 12.29 | 6.73 | 0.1300 / 0.0838 | 1.00 | -0.33 |
-| v3_pinfin | 0.08 | 49.80 / 41.04 | 39.20 / 33.37 | 11.69 | 6.34 | 0.1240 / 0.0802 | 0.75 | -0.29 |
+| Variant | m_dot | Tmax Pad1 dry/bonded (°C) | Tmax Pad2 dry/bonded (°C) | dT Pad1 dry (°C) | dT Pad2 dry (°C) | R_th dry/bonded (°C/W) | Coolant dT (°C) | Energy error dry (%) | Fluid mass error (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| v1_serpentine | 0.02 | 50.91 / 42.15 | 40.90 / 35.12 | 11.25 | 7.00 | 0.1295 / 0.0857 | 3.00 | -0.377 | -0.000 |
+| v1_serpentine | 0.04 | 47.75 / 40.15 | 38.01 / 33.32 | 10.26 | 5.78 | 0.1137 / 0.0757 | 1.50 | -0.410 | -0.000 |
+| v1_serpentine | 0.06 | 46.86 / 39.60 | 37.21 / 32.83 | 9.97 | 5.44 | 0.1093 / 0.0730 | 1.00 | -0.402 | +0.000 |
+| v1_serpentine | 0.08 | 46.68 / 39.44 | 37.05 / 32.68 | 9.97 | 5.48 | 0.1084 / 0.0722 | 0.75 | -0.404 | -0.000 |
+| v2_parallel | 0.02 | 68.35 / 55.50 | 53.82 / 46.02 | 17.90 | 13.83 | 0.2168 / 0.1525 | 3.01 | -0.069 | -0.000 |
+| v2_parallel | 0.04 | 61.56 / 48.88 | 47.32 / 39.37 | 15.09 | 11.02 | 0.1828 / 0.1194 | 1.50 | -0.287 | -0.000 |
+| v2_parallel | 0.06 | 57.17 / 45.24 | 44.39 / 36.83 | 14.62 | 9.55 | 0.1609 / 0.1012 | 1.00 | -0.299 | +0.000 |
+| v2_parallel | 0.08 | 55.73 / 44.46 | 43.87 / 36.72 | 14.89 | 9.51 | 0.1536 / 0.0973 | 0.75 | -0.199 | -0.000 |
+| v3_pinfin | 0.02 | 57.96 / 46.01 | 46.33 / 37.39 | 14.44 | 9.46 | 0.1648 / 0.1050 | 3.00 | -0.291 | -0.000 |
+| v3_pinfin | 0.04 | 52.79 / 42.84 | 41.89 / 34.85 | 12.37 | 8.06 | 0.1390 / 0.0892 | 1.50 | -0.258 | -0.000 |
+| v3_pinfin | 0.06 | 50.54 / 41.51 | 40.10 / 33.91 | 11.47 | 7.26 | 0.1277 / 0.0825 | 1.00 | -0.329 | +0.000 |
+| v3_pinfin | 0.08 | 49.35 / 40.83 | 39.16 / 33.43 | 10.94 | 6.80 | 0.1218 / 0.0791 | 0.75 | -0.357 | -0.000 |
+
+CHT balance gates: maximum |energy balance error| = 0.445% (target < 1.0%) over all 72 cases; maximum |fluid mass balance error| = 0.000% (target < 0.5%).
 
 ### Contact conductance sensitivity at 0.04 kg/s
 
 | Variant | h = 1000 | h = 2000 dry | h = 8000 foil | h = 1e5 | bonded | Dry-to-bonded penalty (%) |
 |---|---:|---:|---:|---:|---:|---:|
-| v1_serpentine | 50.54 | 48.83 | 45.08 | 41.28 | 40.70 | 34.1 |
-| v2_parallel | 64.24 | 59.92 | 52.84 | 48.08 | 47.48 | 35.6 |
-| v3_pinfin | 55.74 | 53.35 | 48.56 | 43.88 | 43.16 | 36.0 |
+| v1_serpentine | 49.28 | 47.75 | 44.30 | 40.70 | 40.15 | 33.4 |
+| v2_parallel | 66.07 | 61.56 | 54.32 | 49.50 | 48.88 | 34.7 |
+| v3_pinfin | 55.03 | 52.79 | 48.16 | 43.55 | 42.84 | 35.8 |
 
-Figures: `analysis/plots/01_pareto_thermal_hydraulic.png`, `02_flow_sweep_curves.png`, `03_contact_conductance_sensitivity.png`, `04_v2_header_maldistribution.png`, `05_pad_temperature_maps.png`, `06_fluid_contours_z8p5.png`.
+The dry-to-bonded penalty denominator is the dry Pad 1 temperature rise above the 25 °C coolant inlet: penalty = (Tmax,dry - Tmax,bonded) / (Tmax,dry - 25 °C) x 100. It is not an absolute-temperature ratio and not a percentage of the bonded rise. The same percentage convention is used for contact-conductance penalties in this section.
+
+### Finer-grid CHT check (0.04 kg/s, dry 2000 W/m².K)
+
+| Variant | Base Tmax Pad1 (°C) | Fine Tmax Pad1 (°C) | Shift (%) | Base R_th (°C/W) | Fine R_th (°C/W) | Shift (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| v1_serpentine | 47.75 | 45.24 | -5.25 | 0.1137 | 0.1012 | -11.02 |
+| v3_pinfin | 52.79 | 50.93 | -3.52 | 0.1390 | 0.1297 | -6.69 |
+
+The fine check uses a 261 x 203 x 52 grid (0.75 mm lateral, 0.375 mm vertical, about 2.4x cell count). Percent shifts are (fine - base) / base x 100. The fine-grid voxelization also resolves slightly more Z = 14 contact and pad area: v1_serpentine: contact area 0.009024 to 0.009577 m2 (+6.1%), pad 1 area 0.002704 to 0.002720 m2; v3_pinfin: contact area 0.008856 to 0.009269 m2 (+4.7%), pad 1 area 0.002704 to 0.002720 m2. The reported shifts therefore combine finer thermal resolution with the larger resolved contact area; the coarse 1 mm/0.5 mm production grid is conservative, since the finer grid gives lower Tmax Pad 1 and lower R_th. Grid sensitivity should be quoted with the shifts above.
+
+Figures: `analysis/plots/01_pareto_thermal_hydraulic.png`, `02_flow_sweep_curves.png`, `03_contact_conductance_sensitivity.png`, `04_v2_header_maldistribution.png`, `05_pad_temperature_maps.png`, `06_fluid_contours_z7p25.png`.
 
 ## 5. Structural FEA results
 
@@ -101,74 +125,111 @@ Figure: `analysis/plots/07_modal_shapes.png`, `08_modal_frequency_spectrum.png`.
 
 ### Proof-pressure static FEA (V3 pin-fin)
 
-| Pressure | Max lid bowing (mm) | Max pin opening (mm) | Max O-ring land opening (mm) | Mean O-ring land opening (µm) | Peak fillet von Mises (MPa) | Overall peak von Mises (MPa) | FoS fillet (yield 276 MPa) | Active contacts |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 300 kPa | 0.1082 | 0.2689 | 0.0224 | 9.56 | 34.9 | 39.7 | 7.90 | 0 |
-| 600 kPa | 0.2165 | 0.5378 | 0.0448 | 19.13 | 69.8 | 79.4 | 3.95 | 0 |
+| Pressure | Max lid bowing (mm) | Max pin opening (mm) | Max O-ring land opening (mm) | Mean O-ring land opening (µm) | Peak fillet von Mises (MPa) | Overall peak von Mises (MPa) | FoS fillet (yield 276 MPa) | Active contacts | Applied Fz (N) | Reaction Fz (N) | Equilibrium error (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 300 kPa | 0.1082 | 0.2689 | 0.0224 | 9.56 | 34.9 | 39.7 | 7.90 | 0 | -84.58 | 84.58 | 2.23e-08 |
+| 600 kPa | 0.2165 | 0.5378 | 0.0448 | 19.13 | 69.8 | 79.4 | 3.95 | 0 | -169.16 | 169.16 | 2.13e-08 |
 
-Mesh convergence check on the fillet hotspot: unrefined base mesh at 600 kPa gives peak fillet von Mises 55.1 MPa vs 69.8 MPa on the locally refined mesh.
+Global FEA reaction equilibrium: sum applied Fz + sum reaction Fz is zero to 2.23e-08% of the applied load at both proof pressures, below the 0.1% gate.
+
+Pin-opening interpretation: pin opening is the maximum relative Z separation between the lid inner face and the underlying pin-fin top at the Z = 14.0 mm interface, positive when contact is lost. It is a local lid-bowing separation between bolts, not a failure of the bolted joint. At 300/600 kPa the lid bows about 0.108/0.216 mm and opens locally by 0.269/0.538 mm; the O-ring land opens by 22.4/44.8 µm peak and unloads 1.7%/3.3% of the 1.35 mm gland compression at the peak (mean unloading 0.7%/1.4%).
+
+Roark flat-plate bounds at 300 kPa: for the bolted lid span, the clamped and simply supported plate solutions give 0.074 mm and 0.259 mm central deflection; the FEA 0.108 mm lies inside those bounds. At 600 kPa the bounds scale linearly to 0.148 mm and 0.518 mm, bracketing the FEA 0.216 mm.
+
+Thermal lift-off implication: the CHT baseline assumes a continuous dry bolted lid-to-core conductance of 2000 W/(m².K). At proof pressure the lid opens 0.27 to 0.54 mm locally at the pin tips and partially unloads the O-ring land, so a bolted-only design would see local contact degradation toward the 1000 W/(m².K) sensitivity case, raising Pad 1 temperature and R_th (at 0.04 kg/s the h = 1000 versus h = 2000 penalty is +1.5 °C for V1, +4.5 °C for V2 and +2.2 °C for V3); the bonded or clamped interface is required to preserve the CHT dry-contact performance.
+
+Mesh convergence check on the fillet hotspot: unrefined base mesh at 600 kPa gives peak fillet von Mises 55.1 MPa versus 69.8 MPa on the locally refined mesh.
 
 ## 6. Analytical sanity checks
 
-- Global CHT energy balance: max |error| = 0.465% (target < 1%).
-- CHT fluid mass balance: max |error| = 0.337%.
+- CHT global energy balance: max |error| = 0.445% (target < 1.0%).
+- CHT fluid mass balance: max |error| = 0.000% (target < 0.5%).
+- Steady inlet/outlet plane mass balance: max |error| = 0.315% (target < 1.0%).
+- Steady mid-core plane mass balance: max |error| = 0.817% (target < 1.0%).
+- V2 channel split sum: max |sum - 100%| = 0.001% of m_dot (target < 1.0%).
+- FEA proof reaction equilibrium: max |error| = 2.23e-08% (target < 0.1%).
 
-### Friction benchmark (straight-channel Darcy-Weisbach vs laminar Shah-London correlation)
+### Friction benchmark (steady core pressure drop vs laminar Shah-London friction)
 
-| Variant | m_dot | Re channel | fRe | f laminar | f Gnielinski | dP correlation (Pa) | dP LBM total (Pa) | dP LBM core (Pa) | Ratio core/correlation |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| v1_serpentine | 0.02 | 514.8 | 57.05 | 0.1108 | n/a (laminar) | 128.7 | 1847 | -15.84 | -0.12 |
-| v1_serpentine | 0.04 | 1029.6 | 57.05 | 0.0554 | n/a (laminar) | 257.4 | 6850 | -64.69 | -0.25 |
-| v1_serpentine | 0.06 | 1544.4 | 57.05 | 0.0369 | n/a (laminar) | 386.2 | 14986 | -152.33 | -0.39 |
-| v1_serpentine | 0.08 | 2059.2 | 57.05 | 0.0277 | n/a (laminar) | 514.9 | 26642 | -270.80 | -0.53 |
-| v2_parallel | 0.02 | 56.3 | 63.58 | 1.1292 | n/a (laminar) | 6.9 | 1548 | -0.55 | -0.08 |
-| v2_parallel | 0.04 | 112.6 | 63.58 | 0.5646 | n/a (laminar) | 13.9 | 5912 | -2.63 | -0.19 |
-| v2_parallel | 0.06 | 168.9 | 63.58 | 0.3764 | n/a (laminar) | 20.8 | 13131 | -1.08 | -0.05 |
-| v2_parallel | 0.08 | 225.2 | 63.58 | 0.2823 | n/a (laminar) | 27.8 | 23262 | 1.61 | 0.06 |
+| Variant | m_dot | Re channel | fRe | dP Shah straight (Pa) | dP core total (Pa) | Ratio core/Shah | Flow-weighted Shah (Pa) | Ratio core/flow-weighted | Minor-loss metric |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| v1_serpentine | 0.02 | 514.8 | 57.05 | 128.7 | 521.1 | 4.05 | - | - | K_U-turn = 4.21 (6 turns) |
+| v1_serpentine | 0.04 | 1029.6 | 57.05 | 257.4 | 1732.6 | 6.73 | - | - | K_U-turn = 3.96 (6 turns) |
+| v1_serpentine | 0.06 | 1544.4 | 57.05 | 386.2 | 3606.4 | 9.34 | - | - | K_U-turn = 3.84 (6 turns) |
+| v1_serpentine | 0.08 | 2059.2 | 57.05 | 514.9 | 6027.2 | 11.71 | - | - | K_U-turn = 3.70 (6 turns) |
+| v2_parallel | 0.02 | 56.3 | 63.58 | 6.9 | 46.2 | 6.66 | 36.08 | 1.28 | top-2 share 83.4%, reverse 5 |
+| v2_parallel | 0.04 | 112.6 | 63.58 | 13.9 | 139.2 | 10.03 | 77.16 | 1.80 | top-2 share 80.1%, reverse 7 |
+| v2_parallel | 0.06 | 168.9 | 63.58 | 20.8 | 268.7 | 12.91 | 115.69 | 2.32 | top-2 share 73.6%, reverse 6 |
+| v2_parallel | 0.08 | 225.2 | 63.58 | 27.8 | 433.6 | 15.62 | 159.72 | 2.71 | top-2 share 72.1%, reverse 5 |
 
-The LBM total pressure drop is dominated by inlet/outlet port and jet-expansion losses and by early-transient unsteadiness; the core-plane pressure difference is small and in several cases negative (within pressure-field noise), so the straight-channel friction benchmark is not satisfied by the 12,000-step averaged LBM runs. The laminar Darcy-Weisbach / Shah-London correlation values above are the reference values a fully developed steady solution should approach.
+The V1 core total pressure drop equals the Shah-London straight-channel friction for 7 x 112 mm passes plus six 180 degree U-turn minor losses with an implied K per turn of 3.70 to 4.21, nearly constant across the sweep; the ratio to the straight friction alone therefore rises from 4.05 to 11.71 as inertial turn losses dominate. The V2 core total pressure drop, weighted by the actual channel flows, is 1.28 to 2.71 times the Shah-London friction at those actual channel Reynolds numbers, consistent with entry, exit and mixing losses. The much larger ratio to the uniform-flow Shah-London value (6.66 to 15.62) is caused by the severe manifold maldistribution (channels 1 and 2 carry most of the flow, while 5 to 7 channels run reverse); it is not a friction-correlation failure. Gnielinski is not applicable because all channel Reynolds numbers are laminar.
 
-Pressure drop scaling exponents (log-log slope vs mass flow): v1_serpentine: 1.92, v2_parallel: 1.95, v3_pinfin: 1.97
+Log-log pressure-drop exponents (total device dP): v1_serpentine: 1.70, v2_parallel: 1.70, v3_pinfin: 1.72. Core total-pressure exponents: v1_serpentine: 1.77, v2_parallel: 1.61, v3_pinfin: 1.74. Values between 1 and 2 are physically consistent with laminar friction (mass flow to the first power) plus inertial minor losses and port/entry losses (mass flow squared); they are not evidence of turbulence.
+
+Effective resistance coefficient K_eff = dP_total / (0.5 rho v_port^2) decreases with flow: v1_serpentine: 0.02 kg/s 4.18, 0.04 kg/s 3.27, 0.06 kg/s 2.94, 0.08 kg/s 2.76; v2_parallel: 0.02 kg/s 3.09, 0.04 kg/s 2.43, 0.06 kg/s 2.19, 0.08 kg/s 2.06; v3_pinfin: 0.02 kg/s 3.09, 0.04 kg/s 2.44, 0.06 kg/s 2.21, 0.08 kg/s 2.09.
 
 ## 7. Conclusions and end-goal assessment
 
-The trade study compares V1 serpentine, V2 parallel, and V3 pin-fin cores on peak pad temperature, thermal resistance, temperature spread and pumping power. The table below ranks observed temperature spread per watt of pumping power (Delta T Pad 1 / P_pump, lower is better) for the dry bolted baseline at each mass flow.
+Equal-pumping-power Pareto comparison (dry bolted 2000 W/(m².K), Pad 1 temperature rise above 25 °C). Values are log-log fits of the four CHT-dry points per variant evaluated at fixed pumping power; 0.5 W is included as a within-range anchor. 1.0 W is extrapolated beyond the 0.08 kg/s sweep (max sweep pumping power: V1 0.78 W, V2 0.58 W, V3 0.59 W).
 
-| m_dot (kg/s) | Variant | R_th dry (°C/W) | dT Pad 1 dry (°C) | P_pump (W) | dT_pad1 / P_pump (°C/W) |
-|---:|---|---:|---:|---:|---:|
-| 0.02 | v1_serpentine | 0.1338 | 11.57 | 0.0347 | 333.4 |
-| 0.02 | v3_pinfin | 0.1673 | 15.38 | 0.0318 | 484.0 |
-| 0.02 | v2_parallel | 0.1990 | 17.53 | 0.0291 | 603.0 |
-| 0.04 | v1_serpentine | 0.1192 | 10.62 | 0.2573 | 41.3 |
-| 0.04 | v3_pinfin | 0.1418 | 13.41 | 0.2454 | 54.7 |
-| 0.04 | v2_parallel | 0.1746 | 16.40 | 0.2220 | 73.8 |
-| 0.06 | v1_serpentine | 0.1138 | 10.32 | 0.8443 | 12.2 |
-| 0.06 | v3_pinfin | 0.1300 | 12.29 | 0.8206 | 15.0 |
-| 0.06 | v2_parallel | 0.1620 | 15.34 | 0.7398 | 20.7 |
-| 0.08 | v1_serpentine | 0.1110 | 10.13 | 2.0013 | 5.1 |
-| 0.08 | v3_pinfin | 0.1240 | 11.69 | 1.9431 | 6.0 |
-| 0.08 | v2_parallel | 0.1526 | 14.68 | 1.7474 | 8.4 |
+| P_pump (W) | V1 dT / Tmax (°C) | V2 dT / Tmax (°C) | V3 dT / Tmax (°C) | Lowest Tmax |
+|---:|---:|---:|---:|---|
+| 0.05 | 24.30 / 49.30 | 38.29 / 63.29 | 29.42 / 54.42 | v1_serpentine |
+| 0.25 | 22.46 / 47.46 | 32.89 / 57.89 | 25.81 / 50.81 | v1_serpentine |
+| 0.50 | 21.71 / 46.71 | 30.80 / 55.80 | 24.40 / 49.40 | v1_serpentine |
+| 1.00 | 20.98 / 45.98 | 28.85 / 53.85 | 23.07 / 48.07 | v1_serpentine |
 
-Core flow in all three variants is laminar at the specified mass flows (Re_core in section 3); the V3 pin array does not enter a turbulent wake-mixing regime, so the expected boundary-layer restart/turbulent mixing advantage is not realised at 0.02 to 0.08 kg/s. Based on the measured CHT results, the variant with the lowest measured dT_pad1/P_pump at each flow is given by the ordering above. The V2 channel flow split measured by the 12,000-step time-averaged LBM is not fully developed (see section 8), so the V2 thermal-hydraulic position is provisional and requires a longer or initialised steady flow solve before design freeze.
+Optional product dT_pad1 x P_pump (°C.W) at the same fixed pumping powers:
 
-Launch stiffness: all three dry assemblies exceed the 100 Hz target with first modes above 600 Hz. Seal and pin-tip contact integrity at proof pressure: the linear proof-pressure model predicts lid bowing of about 0.11 mm at 300 kPa and 0.22 mm at 600 kPa, with up to 0.27 mm / 0.54 mm relative opening at the Z = 14.0 mm pin tips and 22 / 45 µm peak opening at the O-ring sealing land; the O-ring land unloading is 1.7% / 3.3% of the 1.35 mm compressed gland height at the peak location, with mean unloading 0.7% / 1.4%. Under this bolted-only constraint model the lid does not remain in continuous contact with the pin tips at proof pressure and the O-ring compression is partially unloaded; the gland fillet peak stress remains below yield (FoS ~ 4 at 600 kPa).
+| P_pump (W) | V1 | V2 | V3 |
+|---:|---:|---:|---:|
+| 0.05 | 1.22 | 1.91 | 1.47 |
+| 0.25 | 5.61 | 8.22 | 6.45 |
+| 0.50 | 10.85 | 15.40 | 12.20 |
+| 1.00 | 20.98 | 28.85 | 23.07 |
+
+Core flow is laminar at the specified mass flows (channel Re about 500 to 2100 for V1, 56 to 225 for V2, and pin-bank Re_d,max 39.3 to 157.2 for V3). The V3 pin array does not enter a turbulent wake-mixing regime, so its boundary-layer restart/turbulent mixing advantage is not realised at 0.02 to 0.08 kg/s. At equal pumping power the V1 serpentine has the lowest dry Pad 1 temperature and the V2 parallel core the highest, with V3 intermediate; the V2 Z-manifold maldistribution and steady reverse flow make it the weakest thermal-hydraulic option. The second-pass steady results replace the provisional first-pass LBM ordering with the same qualitative ranking.
+
+Launch stiffness: all three dry assemblies exceed the 100 Hz target with first modes above 600 Hz. Proof-pressure integrity: the linear contact model predicts lid bowing of 0.108 mm at 300 kPa and 0.216 mm at 600 kPa, local pin opening of 0.269 mm / 0.538 mm, O-ring land opening of 22.4 / 44.8 µm peak (1.7% / 3.3% peak unloading of the 1.35 mm gland compression), and gland fillet peak von Mises stress below yield (FoS about 4 at 600 kPa). Reaction equilibrium closes to 2.2e-8% and 2.1e-8%, and Roark flat-plate bounds bracket the FEA bowing. Under a bolted-only design the lid does not remain in continuous contact with the pin tips at proof pressure, so dry-contact thermal performance is at risk and a bonded or clamped interface is recommended.
 
 ## 8. Limitations and model notes
 
-- **LBM hydraulic accuracy:** simulations used a 261 x 109 x 16 voxel grid (0.75 mm nominal lateral spacing) with TRT collision at physical viscosity, 12,000 time steps with averaging over the last 6,000 steps. The 50/50 water-glycol viscosity gives a long viscous diffusion time (seconds), much longer than the simulated physical time window; the flow fields are time-averaged early-transient LBM solutions rather than fully developed steady channel profiles. This is visible in the V2 channel split (some channels still carry reverse flow at the sampled plane) and in the 3 to 8 percent plane-flux mass balance residuals. The friction comparison table and pressure-drop scaling exponents quantify the resulting deviation. Core Reynolds numbers are laminar (about 500 to 2000 in the V1 serpentine passes, 56 to 225 in the V2 channels, single digits in the open V3 pin-field core). A steady-state or initialised-channel LBM run is recommended before final design selection.
-- **Gnielinski correlation:** valid for turbulent duct flow Re > ~3000; all V1/V2 channel Reynolds numbers are laminar, so the laminar Shah-London fRe correlation is the meaningful benchmark and Gnielinski is listed as not applicable.
-- **CHT grid:** steady finite-volume thermal solver on a 196 x 152 x 39 grid (1.0 mm x 1.0 mm x 0.5 mm), with 6061-T6 conduction and Z = 14 contact conductance. The pad top surfaces resolve 52 x 52 and 34 x 52 cells, exactly matching the nominal pad areas; cell-level temperature gradients are resolved at 1 mm lateral / 0.5 mm vertical spacing.
-- **Contact model:** contact-conductance values are applied uniformly over the Z = 14 interface (core tips plus perimeter land); foil shim anchor is 8000 W/(m²·K), dry metal-to-metal 2000 W/(m²·K), brazed/bonded represented by continuous solid conduction.
-- **Proof-pressure contact:** frictionless unilateral Z contact checked with a 50 µm penetration tolerance; the free-interface solutions have maximum penetrations of 9.7 µm (300 kPa) and 19.4 µm (600 kPa), so contact closure changes only a small fraction of the response; bolt patches are tied in all translations. No explicit O-ring solid is included in the proof model; O-ring unloading is evaluated from base/lid relative displacement around the gland.
-- **Modal model:** O-ring modelled as bonded EPDM solid; 1.0 kg and 0.5 kg point masses distributed over the pad top-surface nodes; lid-base tied only at the 12 M4 bolt patches (contact elsewhere conservatively left free).
-- **Fillet stress:** peak von Mises is a local hot-spot value on a T10 mesh refined along the R0.4 gland fillet by distance-field attractor points; the coarse/refined comparison above indicates mesh sensitivity of the peak value.
-- **V1 m080 approximation:** due to shared GPU scheduling contention, the final V1 0.08 kg/s LBM run was not completed; its flow field was obtained by rescaling the V1 0.06 kg/s time-averaged serpentine pattern so that the inlet mean velocity matches 0.08 kg/s (lattice pressure field scaled with the dynamically consistent velocity-squared factor in post-processing). All V1 m080 hydraulic and CHT entries carry this approximation.
-- **No CAD or drawing changes were made.**
+- **Steady hydraulic model:** 196 x 82 x 11 voxel grid (1.0 mm cells), laminar viscosity, SIMPLE with under-relaxation. The 0.06 and 0.08 kg/s inlet-port Reynolds numbers (3475 and 4633) are transitional, and the serpentine turns and port contractions can sustain a pseudo-time limit cycle; V1 0.04, 0.06, 0.08 and V2 0.06 are reported as final-80-outer pseudo-time averages, while V1 0.02 and V2 0.08 are 300-iteration runs with momentum residuals of 2e-5 and 8e-5 relative. Integral mass balances and pressure drops are stable, but point-wise velocity uncertainty in the high-flow limit-cycle cases is larger than in the converged low-flow cases.
+- **V2 manifold:** locked CAD geometry has a Z-type 12 mm header with the inlet port aligned to channels 1 and 2 and the outlet port aligned to channels 11 and 12. The steady solver confirms severe maldistribution and steady reverse flow in 5 to 7 channels; the channel split sums to 100.0% of inlet flow, but the design is not flow-balanced. No CAD redesign was performed.
+- **V3 pin-bank Reynolds numbers:** corrected to Re_d,max = 39.3, 78.6, 117.9, 157.2 with Re_d,open = 24.0, 47.9, 71.9, 95.9 based on the minimum open inter-pin area 50 x 11 mm and the open 82 x 11 mm header/cavity area with d_pin = 4.0 mm.
+- **Gnielinski correlation:** valid for turbulent duct flow Re > about 3000; all V1/V2 channel Reynolds numbers are laminar, so the laminar Shah-London fRe correlation is the meaningful benchmark and Gnielinski is listed as not applicable.
+- **CHT grid:** 196 x 152 x 39 (1.0 mm x 1.0 mm x 0.5 mm), 6061-T6 conduction, Z = 14 contact conductance. The fine-grid check (261 x 203 x 52) at 0.04 kg/s dry 2000 W/(m².K) for V1 and V3 is reported in Section 4; the percent shifts bound grid sensitivity for Tmax Pad 1 and R_th.
+- **Contact model:** contact-conductance values apply uniformly over the Z = 14 interface (core tips plus perimeter land); foil shim 8000 W/(m².K), dry metal-to-metal 2000 W/(m².K), bonded represented by continuous solid conduction.
+- **Proof-pressure contact:** frictionless unilateral Z contact with a 50 µm penetration tolerance; free-interface maximum penetrations are 9.7 µm (300 kPa) and 19.4 µm (600 kPa), so contact closure changes only a small part of the response. Bolt patches are tied in all translations. No explicit O-ring solid is included in the proof model; O-ring unloading is evaluated from base-lid relative displacement around the gland.
+- **Thermal lift-off:** the proof model shows the lid opens at the pin tips under internal pressure; the CHT dry-contact baseline does not include pressure-induced lift-off or temperature-dependent conductance. The h = 1000 to 2000 W/(m².K) sensitivity quantifies the resulting thermal risk.
+- **Modal model:** O-ring modelled as bonded EPDM solid; 1.0 kg and 0.5 kg point masses distributed over the pad top-surface nodes; lid-base tied only at the 12 M4 bolt patches.
+- **Fillet stress:** peak von Mises is a local hot-spot value on a T10 mesh refined along the R0.4 gland fillet; coarse/refined comparison indicates mesh sensitivity.
+- **No CAD or drawing changes were made; all Revision B geometry and drawings remain locked.**
 
 ## 9. Reproducibility
 
-- Flow cases: `analysis/cases/flow_*.json`; runner `analysis/scripts/run_all_cfd.sh`.
-- CHT cases: `analysis/cases/cht_*.json`; runner `analysis/scripts/run_all_cht.sh`.
-- Post-processing and plots: `python3 analysis/scripts/process_flow.py`, `python3 analysis/scripts/analyze_and_plot.py`.
+- Steady hydraulic configs: `analysis/cases/steady_*.json` (baseline), production continuations documented in `analysis/scripts/run_all_steady.sh`; solver `vortex steady` in AK-Vortex.
+- CHT configs: `analysis/cases/cht_*.json` and `analysis/cases/cht_fine_*.json`; regenerated with `python3 analysis/scripts/generate_cht_configs.py`; runner `analysis/scripts/run_all_cht.sh`.
+- Post-processing and plots: `python3 analysis/scripts/process_flow.py` then `python3 analysis/scripts/analyze_and_plot.py`; report: `python3 analysis/scripts/build_report.py`.
 - FEA meshes: `analysis/work/mesh/`; drivers: `FEA_ColdPlate modal/proof` in CrucibleFEA.
-- Raw result JSON: `analysis/results/flow/`, `analysis/results/cfd/`, `analysis/results/fea/`.
+- Raw result JSON: `analysis/results/flow/`, `analysis/results/cfd/`, `analysis/results/cfd_fine/`, `analysis/results/fea/`, `analysis/results/sanity_checks.json`.
+
+## 10. Before-vs-after verification summary
+
+| Check | Before (first pass) | After (second pass) | Status |
+|---|---|---|---|
+| Hydraulic fields | 12,000-step time-averaged 3D LBM on 261 x 109 x 16 (0.75 mm); V1 0.08 rescaled from 0.06 | 12 native steady SIMPLE cases on 196 x 82 x 11 (1.0 mm); no rescaling; high-flow limit-cycle cases averaged | Complete |
+| Inlet/outlet mass balance | V1 -1.67 to -3.08%, V2 -7.18 to -7.75%, V3 +2.76 to +3.28% | max 0.315% on all 12 cases | Pass (<1.0%) |
+| Mid-core plane mass balance | 3 to 8% | max 0.817% on all 12 cases | Pass (<1.0%) |
+| V1 core pressure drop | -15.8 to -270.8 Pa (negative) | +521 to +6027 Pa; ratio to Shah-London straight friction 4.05 to 11.71; implied K per U-turn 3.70 to 4.21 | Pass (positive and explained) |
+| V2 core pressure drop | -0.55 to +1.61 Pa (mostly negative) | +46 to +434 Pa; ratio to flow-weighted Shah-London 1.28 to 2.71; nominal uniform ratio 6.66 to 15.62 due to maldistribution | Pass (positive and explained) |
+| V2 channel split | LBM transient backflow, negative channels; sum 100% | Steady split sums to 100.0 +/-0.001% of m_dot; 5 to 7 channels have steady reverse flow (Z-manifold recirculation); channels 1-2 carry 103% to 121% of net flow (72% to 83% of absolute channel flow) | Resolved as physical design finding |
+| Pressure-drop exponent | Total 1.93 / 1.96 / 1.97 (V1/V2/V3) | Total 1.70 / 1.70 / 1.72; core 1.77 / 1.61 / 1.74; K_eff reported per case | Pass (physically consistent) |
+| V3 pin-bank Reynolds | Re_core 3.3 / 6.7 / 10.0 / 13.4 | Re_d,max 39.3 / 78.6 / 117.9 / 157.2 (Re_d,open 24.0 / 47.9 / 71.9 / 95.9) | Corrected |
+| CHT sweep | First-pass LBM fields; energy max 0.465%, mass max 0.337% | All 72 cases rerun on steady fields; energy max 0.445%, mass max 0.000004%; targets <1.0% and <0.5% | Pass |
+| Finer CHT grid | Not run | V1/V3 at 0.04 kg/s dry 2000 W/(m².K), 261 x 203 x 52; percent shifts in Tmax Pad1 and R_th reported in Section 4 | Complete |
+| Equal-pumping Pareto | Inverted dT_pad1 / P_pump ranking | Equal-power table at 0.05, 0.25, 0.5 and 1.0 W plus dT_pad1 x P_pump; V1 lowest Tmax | Corrected |
+| Section 4 percentage denominator | Unspecified | Defined as dry rise above 25 °C inlet for dry-to-bonded/contact penalties | Clarified |
+| FEA reaction equilibrium | Not reported | Applied vs reaction Fz error 2.2e-8% and 2.1e-8% at 300/600 kPa | Pass (<0.1%) |
+| Pin opening, Roark, lift-off | Not explained / not compared | Pin-opening definition added; Roark bounds 0.074 to 0.259 mm at 300 kPa bracket FEA 0.108 mm; thermal lift-off risk linked to h sensitivity | Complete |
+| Plots 01, 03, 04, 06, 07, 09 | Axis padding, bonded handling, negative bar labeling, contour plane/label, triangulation, target-line scale defects | Fixed; 9 plots regenerated and visually inspected against documented numbers | Complete |

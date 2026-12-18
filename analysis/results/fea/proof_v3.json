@@ -24,7 +24,14 @@
       "peak_fillet_vm_pa": 34919779.27,
       "fillet_loc_m": [-0.03388447333, -0.0471501399, 0.0122998601],
       "peak_overall_vm_pa": 39687009.4,
-      "overall_loc_m": [0.003228054512, 0.04717658646, 0.017]
+      "overall_loc_m": [0.003228054512, 0.04717658646, 0.017],
+      "sum_applied_fx_n": -1.130867964e-12,
+      "sum_applied_fy_n": 2.374084323e-13,
+      "sum_applied_fz_n": -84.57848368,
+      "sum_reaction_fx_n": 1.157576923e-09,
+      "sum_reaction_fy_n": -7.686658421e-09,
+      "sum_reaction_fz_n": 84.57848366,
+      "force_equilibrium_error_pct": 2.229073734e-08
     },
     {
       "pressure_pa": 600000,
@@ -42,7 +49,14 @@
       "peak_fillet_vm_pa": 69839558.55,
       "fillet_loc_m": [-0.03388447333, -0.0471501399, 0.0122998601],
       "peak_overall_vm_pa": 79374018.8,
-      "overall_loc_m": [0.003228054512, 0.04717658646, 0.017]
+      "overall_loc_m": [0.003228054512, 0.04717658646, 0.017],
+      "sum_applied_fx_n": -2.261735928e-12,
+      "sum_applied_fy_n": 4.748168646e-13,
+      "sum_applied_fz_n": -169.1569674,
+      "sum_reaction_fx_n": 2.00973127e-09,
+      "sum_reaction_fy_n": -1.782260739e-08,
+      "sum_reaction_fz_n": 169.1569673,
+      "force_equilibrium_error_pct": 2.125209623e-08
     }
   ]
 }

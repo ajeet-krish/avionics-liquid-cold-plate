@@ -48,9 +48,46 @@ def channel_indices(nx, ny, nz):
     return [(-38.5 + 7 * k) * 1e-3 for k in range(12)]
 
 
+def run_meta(run_dir):
+    try:
+        return json.loads((run_dir / "meta.json").read_text())
+    except Exception:
+        return None
+
+
+def resolve_run_dir(tag):
+    flow_dir = ROOT / "analysis" / "work" / "flow" / tag
+    meta = run_meta(flow_dir)
+    if meta and str(meta.get("solver", "")).startswith("steady"):
+        return flow_dir
+    for prefix in ["prod_", "long_", ""]:
+        cand = ROOT / "analysis" / "work" / "steady" / f"{prefix}{tag}"
+        if (cand / "snapshot_avg_3d.bin").exists() and (cand / "meta.json").exists():
+            m = run_meta(cand)
+            if m and str(m.get("solver", "")).startswith("steady"):
+                return cand
+    return flow_dir
+
+
+def span_runs(active):
+    runs = []
+    in_run = False
+    start = 0
+    for j, flag in enumerate(active):
+        if flag and not in_run:
+            start = j
+            in_run = True
+        elif not flag and in_run:
+            runs.append((start, j - 1))
+            in_run = False
+    if in_run:
+        runs.append((start, len(active) - 1))
+    return runs
+
+
 def process_case(variant, mdot):
     tag = f"{variant}_m{int(round(mdot * 1000)):03d}"
-    run_dir = ROOT / "analysis" / "work" / "flow" / tag
+    run_dir = resolve_run_dir(tag)
     snap_path = run_dir / "snapshot_avg_3d.bin"
     if not snap_path.exists():
         snap_path = run_dir / "snapshot_3d.bin"
@@ -74,6 +111,14 @@ def process_case(variant, mdot):
     A_inlet_vox = n_in * dy * dz
     u_in_phys = mdot / (RHO * A_inlet_vox)
     U_scale = u_in_phys / max(u_in_lu_mean, 1e-12)
+    steady_meta = None
+    try:
+        steady_meta = json.loads((run_dir / "meta.json").read_text())
+    except Exception:
+        steady_meta = None
+    is_steady = bool(steady_meta and str(steady_meta.get("solver", "")).startswith("steady"))
+    if is_steady:
+        U_scale = 1.0
     Q_vol = mdot / RHO
     # mass balance on lattice planes
     mass_bal_pct = (u_out_lu_sum - u_in_lu_sum) / max(abs(u_in_lu_sum), 1e-12) * 100.0
@@ -87,6 +132,8 @@ def process_case(variant, mdot):
     dp_pa = RHO * U_scale * U_scale * dp_lu
     p_scale = RHO * U_scale * U_scale
     p_pump_w = Q_vol * dp_pa
+    v_port = Q_vol / A_GEOM
+    k_eff_port = dp_pa / max(0.5 * RHO * v_port * v_port, 1e-30)
     # Reynolds numbers
     Re_inlet = RHO * u_in_phys * D_INLET / MU
     # core reference velocities from geometry
@@ -101,41 +148,157 @@ def process_case(variant, mdot):
         Dh_core = 0.00543  # minimum pin gap
     v_core = Q_vol / A_core
     Re_core = RHO * v_core * Dh_core / MU
-    # Core pressure drop between channel-bank planes (excludes inlet/outlet port losses)
-    if variant == "v2_parallel":
-        x_core_lo_mm, x_core_hi_mm = -49.0, 49.0
-    elif variant == "v1_serpentine":
-        x_core_lo_mm, x_core_hi_mm = -50.0, 50.0
-    else:
-        x_core_lo_mm, x_core_hi_mm = -49.0, 49.0
-    def plane_at(x_mm):
-        ix = int(round(((x_mm * 1e-3) - origin[0]) / dx - 0.5))
-        ix = max(0, min(nx - 1, ix))
-        m = fluid[:, :, ix]
-        if m.sum() == 0:
-            return None, None
-        return ix, float(arr["pressure"][:, :, ix][m].mean())
-    ix_lo, p_core_lo = plane_at(x_core_lo_mm)
-    ix_hi, p_core_hi = plane_at(x_core_hi_mm)
-    if p_core_lo is not None and p_core_hi is not None:
-        dp_core_lu = p_core_lo - p_core_hi
-        dp_core_pa = RHO * U_scale * U_scale * dp_core_lu
-    else:
-        dp_core_lu = float("nan"); dp_core_pa = float("nan")
+    Re_d_max = None
+    Re_d_open = None
+    if variant == "v3_pinfin":
+        d_pin = 0.004
+        A_min = (0.082 - 8 * d_pin) * 0.011
+        A_open = 0.082 * 0.011
+        Re_d_max = RHO * (Q_vol / A_min) * d_pin / MU
+        Re_d_open = RHO * (Q_vol / A_open) * d_pin / MU
+        Re_core = Re_d_max
+    # Core total-pressure drop definitions (steady fields)
+    # Physical coordinates of voxel centres
+    ys = origin[1] + (np.arange(ny) + 0.5) * dy
+    x_mid = int(round((0.0 - origin[0]) / dx - 0.5))
+    x_mid = max(0, min(nx - 1, x_mid))
+    active_y = fluid[:, :, x_mid].any(axis=0)
+    mid_spans = span_runs(active_y)
+    dy_mid = mid_spans
 
-    # Mid-plane z = 8.5 mm index
-    z_mid = int(round((0.0085 - origin[2]) / dz - 0.5))
-    z_mid = max(0, min(nz - 1, z_mid))
+    def ix_at(x_m):
+        ix = int(round((x_m - origin[0]) / dx - 0.5))
+        return max(0, min(nx - 1, ix))
+
+    def section_metrics(ix, j0, j1):
+        if j1 < j0:
+            return None
+        m = fluid[:, j0 : j1 + 1, ix]
+        if not m.any():
+            return None
+        uu = arr["u"][:, j0 : j1 + 1, ix][m].astype(float) * U_scale
+        vv = arr["v"][:, j0 : j1 + 1, ix][m].astype(float) * U_scale
+        ww = arr["w"][:, j0 : j1 + 1, ix][m].astype(float) * U_scale
+        pp = arr["pressure"][:, j0 : j1 + 1, ix][m].astype(float) * p_scale
+        pt = pp + 0.5 * RHO * (uu * uu + vv * vv + ww * ww)
+        wgt = np.abs(uu)
+        pt_mass = float((pt * wgt).sum() / max(float(wgt.sum()), 1e-30))
+        p_mean = float(pp.mean())
+        flux = float(uu.sum() * dy * dz)
+        return pt_mass, p_mean, flux, int(m.sum())
+
+    dp_core_total_pa = float("nan")
+    dp_core_static_pa = float("nan")
+    dp_core_method = ""
+    dp_core_aux = {}
+    mid_net_flux = float(arr["u"][:, :, x_mid][fluid[:, :, x_mid]].sum()) * U_scale * dy * dz
+    mid_core_mass_balance_pct = (mid_net_flux - Q_vol) / max(Q_vol, 1e-30) * 100.0
+
+    if variant == "v1_serpentine":
+        if len(mid_spans) >= 7:
+            j0, j1 = mid_spans[0]
+            k0, k1 = mid_spans[-1]
+            ix_in = ix_at(-0.0575)
+            ix_out = ix_at(0.0575)
+            min_m = section_metrics(ix_in, j0, j1)
+            mout_m = section_metrics(ix_out, k0, k1)
+            if min_m and mout_m:
+                dp_core_total_pa = min_m[0] - mout_m[0]
+                dp_core_static_pa = min_m[1] - mout_m[1]
+                dp_core_aux = {
+                    "core_in_ix": ix_in,
+                    "core_out_ix": ix_out,
+                    "core_in_pt_mass_pa": min_m[0],
+                    "core_out_pt_mass_pa": mout_m[0],
+                    "core_in_p_mean_pa": min_m[1],
+                    "core_out_p_mean_pa": mout_m[1],
+                    "core_in_flux_m3_s": min_m[2],
+                    "core_out_flux_m3_s": mout_m[2],
+                    "core_passes": len(mid_spans),
+                }
+        dp_core_method = "V1 pass 1 at x=-57.5 mm to pass 7 at x=+57.5 mm, mass-weighted total pressure"
+    elif variant == "v2_parallel":
+        ix_in = ix_at(-0.0485)
+        ix_out = ix_at(0.0485)
+        num_t = 0.0
+        num_s = 0.0
+        den = 0.0
+        chan_rows = []
+        for (j0, j1) in mid_spans:
+            mmid = fluid[:, j0 : j1 + 1, x_mid]
+            if not mmid.any():
+                continue
+            u_mid = arr["u"][:, j0 : j1 + 1, x_mid][mmid].astype(float) * U_scale
+            q_i = float(u_mid.sum() * dy * dz)
+            min_m = section_metrics(ix_in, j0, j1)
+            mout_m = section_metrics(ix_out, j0, j1)
+            if not min_m or not mout_m:
+                continue
+            num_t += q_i * (min_m[0] - mout_m[0])
+            num_s += q_i * (min_m[1] - mout_m[1])
+            den += abs(q_i)
+            chan_rows.append(
+                {
+                    "y_lo_mm": float(ys[j0] * 1000.0),
+                    "y_hi_mm": float(ys[j1] * 1000.0),
+                    "q_m3_s": q_i,
+                    "pt_in_pa": min_m[0],
+                    "pt_out_pa": mout_m[0],
+                    "p_in_pa": min_m[1],
+                    "p_out_pa": mout_m[1],
+                    "flux_in_m3_s": min_m[2],
+                    "flux_out_m3_s": mout_m[2],
+                }
+            )
+        if den > 0:
+            dp_core_total_pa = num_t / den
+            dp_core_static_pa = num_s / den
+        dp_core_aux = {
+            "core_in_ix": ix_in,
+            "core_out_ix": ix_out,
+            "core_channels": chan_rows,
+        }
+        dp_core_method = "V2 flow-weighted per-channel total pressure between x=-48.5 mm and x=+48.5 mm"
+    else:
+        ix_in = ix_at(-0.0485)
+        ix_out = ix_at(0.0485)
+        min_m = section_metrics(ix_in, 0, ny - 1)
+        mout_m = section_metrics(ix_out, 0, ny - 1)
+        if min_m and mout_m:
+            dp_core_total_pa = min_m[0] - mout_m[0]
+            dp_core_static_pa = min_m[1] - mout_m[1]
+            dp_core_aux = {
+                "core_in_ix": ix_in,
+                "core_out_ix": ix_out,
+                "core_in_pt_mass_pa": min_m[0],
+                "core_out_pt_mass_pa": mout_m[0],
+                "core_in_flux_m3_s": min_m[2],
+                "core_out_flux_m3_s": mout_m[2],
+            }
+        dp_core_method = "V3 mass-weighted total pressure between x=-48.5 mm and x=+48.5 mm"
+
+    dp_core_pa = dp_core_total_pa
+    dp_core_kpa = dp_core_pa / 1000.0
+
+    # Port centerline plane z = 7.25 mm (linear interpolation between adjacent z planes)
+    z_target = 0.00725
+    kf = (z_target - origin[2]) / dz - 0.5
+    k0 = int(math.floor(kf))
+    w1 = kf - k0
+    k1 = k0 + 1
+    k0 = max(0, min(nz - 1, k0)); k1 = max(0, min(nz - 1, k1))
+    z_mid = k0
     x_coords = origin[0] + (np.arange(nx) + 0.5) * dx
     y_coords = origin[1] + (np.arange(ny) + 0.5) * dy
-    z_mid_coord = float(origin[2] + (z_mid + 0.5) * dz)
-    speed_mid = arr["speed"][z_mid] * U_scale
-    p_mid_pa = arr["pressure"][z_mid] * p_scale
-    fluid_mid = fluid[z_mid]
+    z_mid_coord = float(z_target)
+    fluid_mid = fluid[k0] & fluid[k1]
+    speed_mid = ((1.0 - w1) * arr["speed"][k0] + w1 * arr["speed"][k1]) * U_scale
+    p_mid_pa = ((1.0 - w1) * arr["pressure"][k0] + w1 * arr["pressure"][k1]) * p_scale
+    p_out_pa = p_out_lu * p_scale
+    p_mid_gauge_pa = p_mid_pa - p_out_pa
 
     extra = {}
     if variant == "v2_parallel":
-        x_mid = int(round((0.0 - origin[0]) / dx - 0.5))
         centers = channel_indices(nx, ny, nz)
         y_centers = origin[1] + (np.arange(ny) + 0.5) * dy
         splits = []
@@ -144,15 +307,19 @@ def process_case(variant, mdot):
             q_i = float(arr["u"][:, :, x_mid][mask].sum()) * U_scale * dy * dz
             splits.append(q_i)
         total = sum(splits)
-        pct = [100.0 * q / total for q in splits]
+        pct = [100.0 * q / Q_vol for q in splits]
         mean_pct = 100.0 / 12.0
         extra["channel_centers_mm"] = [c * 1000 for c in centers]
         extra["channel_flow_pct"] = pct
         extra["channel_flow_m3_s"] = splits
+        extra["channel_flow_sum_m3_s"] = total
+        extra["channel_flow_sum_pct_of_mdot"] = 100.0 * total / Q_vol
+        extra["channel_reverse_count"] = int(sum(1 for q in splits if q < -1e-12))
         extra["maldistribution_max_dev_pct"] = max(abs(p - mean_pct) for p in pct)
         extra["maldistribution_max_min_ratio"] = max(pct) / min(pct)
         extra["maldistribution_std_pct"] = float(np.std(pct))
         extra["plane_mass_split_sum_m3_s"] = total
+        extra["plane_mass_split_balance_pct"] = (total - Q_vol) / max(Q_vol, 1e-30) * 100.0
     if variant == "v1_serpentine":
         # U-turn windows around baffle tips
         baffles = [
@@ -244,6 +411,9 @@ def process_case(variant, mdot):
         z_mid=z_mid_coord,
         speed_mid=speed_mid.astype(np.float32),
         pressure_mid_pa=p_mid_pa.astype(np.float32),
+        pressure_mid_gauge_pa=p_mid_gauge_pa.astype(np.float32),
+        p_outlet_pa=float(p_out_pa),
+        p_inlet_pa=float(p_in_lu * p_scale),
         fluid_mid=fluid_mid.astype(np.uint8),
         U_scale=U_scale,
     )
@@ -252,6 +422,7 @@ def process_case(variant, mdot):
         "variant": variant,
         "mass_flow_kg_s": mdot,
         "snapshot": str(snap_path),
+        "solver": (steady_meta or {}).get("solver", "LBM time-averaged"),
         "steps": int(step),
         "grid": [int(nx), int(ny), int(nz)],
         "spacing_m": [dx, dy, dz],
@@ -268,16 +439,31 @@ def process_case(variant, mdot):
         "dp_lu": dp_lu,
         "dp_pa": dp_pa,
         "dp_kpa": dp_pa / 1000.0,
-        "core_plane_x_m": [x_core_lo_mm * 1e-3, x_core_hi_mm * 1e-3],
-        "dp_core_lu": dp_core_lu,
+        "dp_core_total_pa": dp_core_total_pa,
+        "dp_core_total_kpa": dp_core_total_pa / 1000.0,
+        "dp_core_static_pa": dp_core_static_pa,
         "dp_core_pa": dp_core_pa,
-        "dp_core_kpa": dp_core_pa / 1000.0,
+        "dp_core_kpa": dp_core_kpa,
+        "dp_core_method": dp_core_method,
+        "dp_core_aux": dp_core_aux,
+        "mid_core_plane_x_m": 0.0,
+        "mid_core_plane_mass_balance_pct": mid_core_mass_balance_pct,
         "pumping_power_w": p_pump_w,
         "volume_flow_m3_s": Q_vol,
+        "v_port_m_s": v_port,
+        "K_eff": k_eff_port,
         "Re_inlet": Re_inlet,
         "v_core_m_s": v_core,
         "Re_core": Re_core,
+        "Re_core_method": "pin-bank Re_d,max (d_pin=4mm, v_max through 50x11 mm)" if variant == "v3_pinfin" else "channel hydraulic diameter",
+        "Re_d_max": Re_d_max,
+        "Re_d_open": Re_d_open,
         "z_mid_m": z_mid_coord,
+        "solver_converged": (steady_meta or {}).get("converged"),
+        "rel_velocity_change": (steady_meta or {}).get("rel_velocity_change"),
+        "mass_residual_rel": (steady_meta or {}).get("mass_residual_rel"),
+        "avg_outer_count": (steady_meta or {}).get("avg_outer_count"),
+        "dp_kpa_total": dp_pa / 1000.0,
     }
     res.update(extra)
     out_dir = ROOT / "analysis" / "results" / "flow"
