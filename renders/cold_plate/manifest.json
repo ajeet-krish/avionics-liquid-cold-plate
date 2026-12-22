@@ -1,0 +1,453 @@
+{
+  "project": "avionics-liquid-cold-plate",
+  "suite": "cold_plate",
+  "generated_utc": "2026-12-22T06:15:50Z",
+  "blender_version": "5.2.3 LTS",
+  "render_spec": {
+    "engine": "CYCLES",
+    "compute_device_type": "METAL",
+    "samples": 256,
+    "adaptive_threshold": 0.012,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+    "view_transform": "AgX",
+    "look": "Medium High Contrast",
+    "outputs": "PNG 8-bit lossless plus WebP quality 90"
+  },
+  "shots": [
+    {
+      "shot": "01",
+      "title": "Hero 3/4 assembled",
+      "meta": {
+        "render": {
+          "engine": "CYCLES",
+          "device": "GPU",
+          "compute_device_type": "METAL",
+          "samples": 256,
+          "adaptive_threshold": 0.012000000104308128,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "view_transform": "AgX",
+          "look": "AgX - Medium High Contrast"
+        },
+        "preset": "dark_studio",
+        "materials": {
+          "coldplate_base": "al_7075_satin",
+          "coldplate_lid": "anodized_dark_slate",
+          "oring_seal": "silicone_charcoal",
+          "fitting_inlet": "anodized_teal",
+          "fitting_outlet": "anodized_signal_orange",
+          "bolts": "steel_17_4ph_polished"
+        },
+        "hidden": [
+          "fluid_domain"
+        ],
+        "notes": "Hero uses the pin-fin assembly GLB; outer envelope is identical across variants."
+      },
+      "renders": [
+        {
+          "shot": "01",
+          "role": "01_hero_assembled",
+          "title": "Hero 3/4 assembled cold plate",
+          "preset": "dark_studio",
+          "resolution": [
+            2400,
+            1800
+          ],
+          "samples": 256,
+          "transparent": false,
+          "camera": {
+            "lens_mm": 50.0,
+            "fstop": 8.0,
+            "distance_m": 0.4285,
+            "width_fill": 0.8117,
+            "height_fill": 0.76
+          },
+          "png": "renders/cold_plate/01_hero_assembled.png",
+          "webp": "renders/cold_plate/01_hero_assembled.webp",
+          "png_bytes": 3856704,
+          "webp_bytes": 78186,
+          "elapsed_s": 38.24
+        },
+        {
+          "shot": "01",
+          "role": "01_hero_assembled_1x1",
+          "title": "Hero 3/4 assembled cold plate",
+          "preset": "dark_studio",
+          "resolution": [
+            1920,
+            1920
+          ],
+          "samples": 256,
+          "transparent": false,
+          "camera": {
+            "lens_mm": 50.0,
+            "fstop": 8.0,
+            "distance_m": 0.3925,
+            "width_fill": 0.8921,
+            "height_fill": 0.76
+          },
+          "png": "renders/cold_plate/01_hero_assembled_1x1.png",
+          "webp": "renders/cold_plate/01_hero_assembled_1x1.webp",
+          "png_bytes": 3307144,
+          "webp_bytes": 70294,
+          "elapsed_s": 29.94
+        },
+        {
+          "shot": "01",
+          "role": "01_hero_assembled_16x9",
+          "title": "Hero 3/4 assembled cold plate",
+          "preset": "dark_studio",
+          "resolution": [
+            2560,
+            1440
+          ],
+          "samples": 256,
+          "transparent": false,
+          "camera": {
+            "lens_mm": 50.0,
+            "fstop": 8.0,
+            "distance_m": 0.5512,
+            "width_fill": 0.6281,
+            "height_fill": 0.76
+          },
+          "png": "renders/cold_plate/01_hero_assembled_16x9.png",
+          "webp": "renders/cold_plate/01_hero_assembled_16x9.webp",
+          "png_bytes": 3264224,
+          "webp_bytes": 66482,
+          "elapsed_s": 31.0
+        }
+      ]
+    },
+    {
+      "shot": "02",
+      "title": "Clear-lid pin-fin internal flow reveal",
+      "meta": {
+        "render": {
+          "engine": "CYCLES",
+          "device": "GPU",
+          "compute_device_type": "METAL",
+          "samples": 256,
+          "adaptive_threshold": 0.012000000104308128,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "view_transform": "AgX",
+          "look": "AgX - Medium High Contrast"
+        },
+        "preset": "dark_studio",
+        "materials": {
+          "coldplate_base": "al_7075_satin",
+          "coldplate_lid": "acrylic_clear_lid",
+          "oring_seal": "silicone_crimson",
+          "fluid_domain": "fluid_sapphire_glass with teal to orange gradient",
+          "fitting_inlet": "anodized_teal",
+          "fitting_outlet": "anodized_signal_orange",
+          "bolts": "steel_17_4ph_polished"
+        }
+      },
+      "renders": [
+        {
+          "shot": "02",
+          "role": "02_clear_lid_pinfin",
+          "title": "Clear-lid pin-fin internal flow reveal",
+          "preset": "dark_studio",
+          "resolution": [
+            2400,
+            1800
+          ],
+          "samples": 256,
+          "transparent": false,
+          "camera": {
+            "lens_mm": 50.0,
+            "fstop": 8.0,
+            "distance_m": 0.45,
+            "width_fill": 0.773,
+            "height_fill": 0.76
+          },
+          "png": "renders/cold_plate/02_clear_lid_pinfin.png",
+          "webp": "renders/cold_plate/02_clear_lid_pinfin.webp",
+          "png_bytes": 4109686,
+          "webp_bytes": 121788,
+          "elapsed_s": 97.14
+        }
+      ]
+    },
+    {
+      "shot": "03",
+      "title": "Three-topology open comparison",
+      "meta": {
+        "render": {
+          "engine": "CYCLES",
+          "device": "GPU",
+          "compute_device_type": "METAL",
+          "samples": 256,
+          "adaptive_threshold": 0.012000000104308128,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "view_transform": "AgX",
+          "look": "AgX - Medium High Contrast"
+        },
+        "preset": "light_editorial",
+        "layout": {
+          "order_left_to_right": [
+            "serpentine",
+            "parallel",
+            "pinfin"
+          ],
+          "center_x_m": [
+            -0.222,
+            0.0,
+            0.222
+          ],
+          "gap_mm": 26.0,
+          "alignment": "same orientation, Y=0, Z=0"
+        },
+        "materials": {
+          "coldplate_base": "al_7075_satin"
+        }
+      },
+      "renders": [
+        {
+          "shot": "03",
+          "role": "03_three_variants_open",
+          "title": "Serpentine, Parallel, and Pin-Fin open baseplates side by side",
+          "preset": "light_editorial",
+          "resolution": [
+            2560,
+            1440
+          ],
+          "samples": 256,
+          "transparent": false,
+          "camera": {
+            "lens_mm": 40.0,
+            "fstop": 8.0,
+            "distance_m": 0.8146,
+            "width_fill": 0.9,
+            "height_fill": 0.6396
+          },
+          "png": "renders/cold_plate/03_three_variants_open.png",
+          "webp": "renders/cold_plate/03_three_variants_open.webp",
+          "png_bytes": 3344658,
+          "webp_bytes": 78254,
+          "elapsed_s": 54.7
+        }
+      ]
+    },
+    {
+      "shot": "04",
+      "title": "Pin-fin exploded assembly",
+      "meta": {
+        "render": {
+          "engine": "CYCLES",
+          "device": "GPU",
+          "compute_device_type": "METAL",
+          "samples": 256,
+          "adaptive_threshold": 0.012000000104308128,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "view_transform": "AgX",
+          "look": "AgX - Medium High Contrast"
+        },
+        "preset": "dark_studio",
+        "explode_z_mm": {
+          "fluid_domain": 44.0,
+          "oring_seal": 82.0,
+          "coldplate_lid": 122.0,
+          "m4_bolts": 152.0
+        },
+        "explode_x_mm": {
+          "fitting_inlet": -34.0,
+          "fitting_outlet": 34.0
+        },
+        "materials": {
+          "coldplate_base": "al_7075_satin",
+          "coldplate_lid": "anodized_dark_slate",
+          "oring_seal": "silicone_crimson",
+          "fluid_domain": "fluid_sapphire_glass with teal to orange gradient",
+          "fitting_inlet": "anodized_teal",
+          "fitting_outlet": "anodized_signal_orange",
+          "bolts": "steel_17_4ph_polished"
+        }
+      },
+      "renders": [
+        {
+          "shot": "04",
+          "role": "04_exploded_pinfin",
+          "title": "Pin-fin exploded assembly stack",
+          "preset": "dark_studio",
+          "resolution": [
+            2400,
+            1800
+          ],
+          "samples": 256,
+          "transparent": false,
+          "camera": {
+            "lens_mm": 42.0,
+            "fstop": 8.0,
+            "distance_m": 0.5772,
+            "width_fill": 0.7136,
+            "height_fill": 0.76
+          },
+          "png": "renders/cold_plate/04_exploded_pinfin.png",
+          "webp": "renders/cold_plate/04_exploded_pinfin.webp",
+          "png_bytes": 4006752,
+          "webp_bytes": 131822,
+          "elapsed_s": 74.92
+        }
+      ]
+    },
+    {
+      "shot": "pinfin_macro",
+      "title": "Pin-fin array and inlet plenum macro",
+      "meta": {
+        "render": {
+          "engine": "CYCLES",
+          "device": "GPU",
+          "compute_device_type": "METAL",
+          "samples": 256,
+          "adaptive_threshold": 0.012000000104308128,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "view_transform": "AgX",
+          "look": "AgX - Medium High Contrast"
+        },
+        "preset": "dark_studio",
+        "materials": {
+          "coldplate_base": "al_7075_satin"
+        },
+        "framing_bbox_m": {
+          "min": [
+            -0.064,
+            -0.043,
+            0.001
+          ],
+          "max": [
+            -0.008,
+            0.043,
+            0.0155
+          ]
+        }
+      },
+      "renders": [
+        {
+          "shot": "pinfin_macro",
+          "role": "part_pinfin_macro",
+          "title": "85 mm macro across the pin-fin array and inlet plenum",
+          "preset": "dark_studio",
+          "resolution": [
+            2400,
+            1800
+          ],
+          "samples": 256,
+          "transparent": false,
+          "camera": {
+            "lens_mm": 85.0,
+            "fstop": 5.6,
+            "distance_m": 0.2672,
+            "width_fill": 0.9,
+            "height_fill": 0.7559
+          },
+          "png": "renders/cold_plate/05_parts/part_pinfin_macro.png",
+          "webp": "renders/cold_plate/05_parts/part_pinfin_macro.webp",
+          "png_bytes": 3889194,
+          "webp_bytes": 95066,
+          "elapsed_s": 90.15
+        }
+      ]
+    },
+    {
+      "shot": "serpentine_base",
+      "title": "Serpentine baseplate",
+      "meta": {
+        "render": {
+          "engine": "CYCLES",
+          "device": "GPU",
+          "compute_device_type": "METAL",
+          "samples": 256,
+          "adaptive_threshold": 0.012000000104308128,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "view_transform": "AgX",
+          "look": "AgX - Medium High Contrast"
+        },
+        "preset": "dark_studio",
+        "materials": {
+          "coldplate_base": "al_7075_satin"
+        }
+      },
+      "renders": [
+        {
+          "shot": "serpentine_base",
+          "role": "part_serpentine_base",
+          "title": "Isolated serpentine baseplate with continuous channel and seal groove",
+          "preset": "dark_studio",
+          "resolution": [
+            2400,
+            1800
+          ],
+          "samples": 256,
+          "transparent": false,
+          "camera": {
+            "lens_mm": 85.0,
+            "fstop": 8.0,
+            "distance_m": 0.7963,
+            "width_fill": 0.7344,
+            "height_fill": 0.76
+          },
+          "png": "renders/cold_plate/05_parts/part_serpentine_base.png",
+          "webp": "renders/cold_plate/05_parts/part_serpentine_base.webp",
+          "png_bytes": 3967234,
+          "webp_bytes": 105268,
+          "elapsed_s": 45.32
+        }
+      ]
+    },
+    {
+      "shot": "parallel_base",
+      "title": "Parallel baseplate",
+      "meta": {
+        "render": {
+          "engine": "CYCLES",
+          "device": "GPU",
+          "compute_device_type": "METAL",
+          "samples": 256,
+          "adaptive_threshold": 0.012000000104308128,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+          "view_transform": "AgX",
+          "look": "AgX - Medium High Contrast"
+        },
+        "preset": "dark_studio",
+        "materials": {
+          "coldplate_base": "al_7075_satin"
+        }
+      },
+      "renders": [
+        {
+          "shot": "parallel_base",
+          "role": "part_parallel_base",
+          "title": "Isolated parallel micro-channel manifold baseplate",
+          "preset": "dark_studio",
+          "resolution": [
+            2400,
+            1800
+          ],
+          "samples": 256,
+          "transparent": false,
+          "camera": {
+            "lens_mm": 85.0,
+            "fstop": 8.0,
+            "distance_m": 0.7963,
+            "width_fill": 0.7344,
+            "height_fill": 0.76
+          },
+          "png": "renders/cold_plate/05_parts/part_parallel_base.png",
+          "webp": "renders/cold_plate/05_parts/part_parallel_base.webp",
+          "png_bytes": 4045746,
+          "webp_bytes": 115946,
+          "elapsed_s": 46.12
+        }
+      ]
+    }
+  ]
+}

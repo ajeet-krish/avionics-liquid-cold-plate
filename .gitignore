@@ -2,3 +2,5 @@
 *.bak
 *.sc.bak
 build/
+__pycache__/
+renders/cold_plate/_previews/
