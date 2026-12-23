@@ -27,6 +27,57 @@ A parametric, four-body liquid cold plate assembly modeled in SolidCraft for spa
 
 ## Visual Overview
 
+### Studio Portfolio Renders
+
+<p align="center">
+  <a href="renders/cold_plate/01_hero_assembled_16x9.png"><img src="renders/cold_plate/01_hero_assembled_16x9.webp" alt="Studio hero render of the assembled pin-fin cold plate" width="100%"/></a>
+  <br/>
+  <em>Studio hero render of the assembled pin-fin cold plate with satin 7075 aluminum base, dark anodized lid, anodized fittings, and M4 socket-head hardware. Click for the 2560 x 1440 PNG. Alternate hero crops: <a href="renders/cold_plate/01_hero_assembled.png">4:3</a> and <a href="renders/cold_plate/01_hero_assembled_1x1.png">1:1</a>.</em>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="renders/cold_plate/02_clear_lid_pinfin.png"><img src="renders/cold_plate/02_clear_lid_pinfin.webp" alt="Clear acrylic lid reveal of the pin-fin array and sapphire coolant gradient" width="100%"/></a>
+      <br/>
+      <em>Clear-lid pin-fin reveal with sapphire coolant gradient</em>
+    </td>
+    <td width="50%" align="center">
+      <a href="renders/cold_plate/04_exploded_pinfin.png"><img src="renders/cold_plate/04_exploded_pinfin.webp" alt="Exploded pin-fin cold plate assembly with crimson O-ring, coolant slug, and fittings" width="100%"/></a>
+      <br/>
+      <em>Exploded pin-fin stack: base, coolant volume, crimson O-ring, lid, fittings, and bolts</em>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <a href="renders/cold_plate/03_three_variants_open.png"><img src="renders/cold_plate/03_three_variants_open.webp" alt="Serpentine, parallel, and pin-fin open baseplates side by side" width="100%"/></a>
+  <br/>
+  <em>Open baseplate comparison, left to right: V1 serpentine, V2 parallel, and V3 pin-fin cores in shared orientation</em>
+</p>
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <a href="renders/cold_plate/05_parts/part_pinfin_macro.png"><img src="renders/cold_plate/05_parts/part_pinfin_macro.webp" alt="Macro render of the pin-fin array and inlet plenum" width="100%"/></a>
+      <br/>
+      <em>V3 pin-fin macro: 98 staggered pins and inlet plenum</em>
+    </td>
+    <td width="33%" align="center">
+      <a href="renders/cold_plate/05_parts/part_serpentine_base.png"><img src="renders/cold_plate/05_parts/part_serpentine_base.webp" alt="Isolated serpentine baseplate and seal groove" width="100%"/></a>
+      <br/>
+      <em>V1 serpentine baseplate and seal groove</em>
+    </td>
+    <td width="33%" align="center">
+      <a href="renders/cold_plate/05_parts/part_parallel_base.png"><img src="renders/cold_plate/05_parts/part_parallel_base.webp" alt="Isolated parallel manifold baseplate" width="100%"/></a>
+      <br/>
+      <em>V2 parallel manifold baseplate</em>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><em>Headless Blender Cycles studio suite in <code>renders/cold_plate/</code>. Every WebP links to its full-resolution PNG; see <a href="renders/cold_plate/README.md">renders/cold_plate/README.md</a> for materials, cameras, and render settings.</em></p>
+
 ### Assembled Assembly
 
 <p align="center">
@@ -755,9 +806,12 @@ analysis/scripts/run_all_cht.sh
 # Build plots, sanity checks, and the report
 python3 analysis/scripts/analyze_and_plot.py
 python3 analysis/scripts/build_report.py
+
+# Render the studio portfolio suite (Blender with Cycles, cwebp available)
+blender -b --factory-startup --python scripts/render_cold_plate.py -- --shot all
 ```
 
-Analysis inputs live under `analysis/cases/`; intermediate snapshots and solver logs live under the ignored `analysis/work/` tree; committed result JSON files live under `analysis/results/`. `AK-Vortex` and `CrucibleFEA` provide the solver and FEA drivers; `FEA_ColdPlate modal` and `FEA_ColdPlate proof` regenerate the modal and proof results. Unit tests: `cargo test --release --workspace` in AK-Vortex and `./build/FEA_Tests` in CrucibleFEA.
+Analysis inputs live under `analysis/cases/`; intermediate snapshots and solver logs live under the ignored `analysis/work/` tree; committed result JSON files live under `analysis/results/`. `AK-Vortex` and `CrucibleFEA` provide the solver and FEA drivers; `FEA_ColdPlate modal` and `FEA_ColdPlate proof` regenerate the modal and proof results. Unit tests: `cargo test --release --workspace` in AK-Vortex and `./build/FEA_Tests` in CrucibleFEA. Generated scratch trees (`analysis/work/`, `build/`, and `renders/cold_plate/_previews/`) are ignored and safe to delete; the scripts recreate them on demand.
 
 ### Project Structure
 
@@ -790,6 +844,8 @@ avionics-liquid-cold-plate/
 │   ├── coldplate_v1_serpentine/
 │   ├── coldplate_v2_parallel/
 │   └── coldplate_v3_pinfin/
+├── renders/
+│   └── cold_plate/             studio portfolio PNG and WebP set, manifest.json, and render README
 ├── scripts/
 │   ├── build_master_*.json     master feature scripts
 │   ├── variant_v*.json         variant core scripts
@@ -798,6 +854,8 @@ avionics-liquid-cold-plate/
 │   ├── rebuild_all.sh
 │   ├── check_build_metrics.py
 │   ├── drawings/build_drawings.py
+│   ├── studio_base.py          reusable Blender studio and material framework
+│   ├── render_cold_plate.py    portfolio render suite
 │   └── screenshots/            visibility scripts
 └── variants/
     ├── coldplate_v1_serpentine.sc
@@ -815,6 +873,7 @@ avionics-liquid-cold-plate/
 | `docs/variant_comparison.md` | Full variant comparison, mass breakdown, verification evidence, and modeling decisions |
 | `audit/verification.json` | Machine-readable Rev B body volumes, surface counts, topology summaries, and check status |
 | `drawings/` | Released Rev B2 3-sheet ASME Y14.5-2018 A3 drawing package: native `.scdwg`, vector PDF, and 300 DPI PNG per sheet plus combined PDF, with prior Rev B drawings archived |
+| `renders/cold_plate/` | Headless Blender Cycles studio portfolio set: 9 PNG renders with WebP copies, `manifest.json`, and render settings README |
 | `AGENTS.md` | Quick commands, conventions, project map, and phase status |
 | `README.md` | Primary engineering report: visual overview, product breakdown, configuration and manufacturing summary, CFD/FEA results, design implications, verification, standards traceability, references, and appendices |
 

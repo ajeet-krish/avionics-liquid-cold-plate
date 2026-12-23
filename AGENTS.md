@@ -8,6 +8,7 @@
 - Re-render screenshots from a saved variant with `solidcraft-cli snapshot` and the visibility scripts in `scripts/screenshots/`
 - Build the 3-sheet Rev B drawing package: `python3 scripts/drawings/build_drawings.py --sheet all`
 - Validate JSON audit: `python3 -m json.tool audit/verification.json > /dev/null`
+- Render the studio portfolio suite: `blender -b --factory-startup --python scripts/render_cold_plate.py -- --shot all`
 - Run CFD flow and CHT cases: `analysis/scripts/run_all_cfd.sh` then `analysis/scripts/run_all_cht.sh`
 - Post-process flows and build plots/report: `python3 analysis/scripts/process_flow.py`, `python3 analysis/scripts/analyze_and_plot.py`, `python3 analysis/scripts/build_report.py`
 
@@ -33,8 +34,10 @@
 | `scripts/screenshots/` | Visibility scripts for matched screenshot types |
 | `scripts/drawings/build_drawings.py` | Builds and exports the 3-sheet Rev B2 drawing package as `.scdwg`, PDF, 300 DPI PNG, and combined PDF |
 | `drawings/` | Released Rev B2 drawings: `CP-101-ASSY_revB2`, `CP-101-001_revB2`, `CP-101-002_revB2` plus combined `coldplate_v3_drawing_package_revB2.pdf` and Rev B archive |
-| `exports/<variant>/` | Assembly, fluid-only, and full CHT STEP files |
+| `exports/<variant>/` | Assembly, fluid-only, and full CHT STEP files plus fine assembly GLB |
 | `screenshots/<variant>/` | Four matched 1600 x 1200 PNG views |
+| `renders/cold_plate/` | Blender Cycles studio portfolio PNG and WebP set, manifest, and render README |
+| `scripts/studio_base.py`, `scripts/render_cold_plate.py` | Reusable studio framework and portfolio render suite |
 | `audit/verification.json` | Machine-readable measured values and checks |
 | `docs/variant_comparison.md` | Comparison table, mass data, verification evidence, decisions |
 | `analysis/` | CFD/FEA cases, scripts, raw results, plots, and temperature fields |
